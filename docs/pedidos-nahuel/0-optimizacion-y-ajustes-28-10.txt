@@ -1,0 +1,240 @@
+# SUBE CANAL — Optimización y ajustes de la web
+
+## 1. Objetivo y alcance
+
+Vamos a trabajar sobre la web existente de SUBE Canal. Tu tarea es optimizar el sitio actual y realizar los cambios detallados a continuación, respetando su identidad visual, estructura y funcionalidades existentes.
+
+Por ahora, nos enfocaremos en estas secciones:
+- Home
+- Comunidad
+- Contenidos
+- Contacto
+
+Las secciones **Noticias, Tienda y Mi pase** deben quedar ocultas al público hasta nuevo aviso.
+
+**Importante:** ocultar no significa eliminar. Conservá los datos, componentes y funcionalidades de estas secciones para que puedan recuperarse en el futuro.
+
+## 2. Reglas de trabajo
+
+- Antes de modificar archivos, revisá la estructura del proyecto, el código existente, las dependencias y las funcionalidades implementadas.
+- Trabajá sobre la web actual. No la reconstruyas desde cero ni cambies su diseño general sin necesidad.
+- Conservá los estilos, contenidos y funcionalidades que no estén expresamente incluidos en este pedido.
+- No inventes información ni completes datos faltantes por tu cuenta.
+- Si una instrucción es ambigua o falta información necesaria, consultame antes de tomar decisiones que puedan afectar el resultado.
+- Priorizá cambios simples, mantenibles y compatibles con la tecnología existente.
+- No elimines funcionalidades por considerarlas innecesarias sin consultarme.
+- Antes de implementar integraciones con fuentes externas, verificá que tengas acceso real a los datos y que puedas utilizarlos correctamente.
+
+## 3. Optimización general
+
+Revisá y optimizá el sitio para que funcione correctamente en computadoras, tablets y celulares.
+
+Prestá especial atención a:
+
+- **Diseño responsive:** tamaños, márgenes, espaciados, grillas, navegación y adaptación de componentes.
+- **Tipografías:** jerarquías, tamaños, pesos, legibilidad, carga y consistencia visual.
+- **Imágenes:** dimensiones, proporciones, formatos, peso, calidad y carga eficiente.
+- **Código:** eliminar duplicaciones y corregir problemas sin alterar el comportamiento esperado.
+- **Rendimiento:** reducir cargas innecesarias y mejorar los tiempos de carga.
+- **Accesibilidad y usabilidad:** contraste, navegación por teclado, textos alternativos y áreas táctiles.
+- **Compatibilidad:** verificar el funcionamiento en los principales navegadores y tamaños de pantalla.
+
+No hagas cambios estéticos arbitrarios. La prioridad es mejorar la calidad técnica y visual de la web sin perder su identidad.
+
+## 4. Tareas particulares
+
+### A. HOME
+
+#### 1. Noticias destacadas
+
+- Ocultá la sección completa de noticias destacadas.
+- No elimines sus datos ni su implementación.
+
+#### 2. Banners cuadrados
+
+- Quitá las imágenes actuales de los banners cuadrados.
+- Conservá los espacios y las dimensiones de los banners, dejando las áreas visualmente libres de imágenes.
+- Hacé que cada banner redirija a la sección Contacto.
+- Conservá el diseño y la disposición general de estos elementos.
+
+#### 3. Banners horizontales
+
+- Eliminá de la Home los dos banners horizontales ubicados al final de la página.
+
+#### 4. Último programa
+
+- Cambiá el título «En vivo / Último programa» por «Último programa».
+- Mostrá el contenido de esta playlist de YouTube:
+
+https://www.youtube.com/playlist?list=PLYT7ujTIBmWat3a4FBqiq8kWbAD_kybd5
+
+- Integrá la playlist en el espacio existente, respetando el diseño actual y adaptándola a dispositivos móviles.
+- No muestres indicadores de transmisión en vivo si no corresponden.
+- Si la implementación actual no permite mostrar correctamente la playlist, evaluá la alternativa más sencilla y consultame si necesitás modificar sustancialmente el componente.
+
+#### 5. Contador «Próxima parada»
+
+**Fuente de información**
+
+Obtené la información necesaria desde esta planilla de Google Sheets:
+
+https://docs.google.com/spreadsheets/d/1sf038ryCAifTFDUtAlhzYzwXquH3moezDdh43rLs2to/edit?gid=0#gid=0
+
+- Revisá los encabezados, datos y estructura para identificar qué información alimenta el contador.
+- Utilizá los datos reales de la planilla para mostrar la próxima parada y calcular la cuenta regresiva.
+- Verificá fechas, horarios, zona horaria y comportamiento una vez alcanzada la fecha del evento.
+- No inventes fechas, horarios ni nombres de programas.
+
+**Vinculación con la sección Contenidos**
+
+El nombre del próximo programa que se va a emitir debe funcionar como un enlace a su perfil dentro de la sección Contenidos.
+
+La idea es que el contador no solo informe cuál es el próximo programa, sino que también permita conocerlo mejor.
+
+- Al hacer clic en el nombre, la persona debe poder acceder a la información del programa: su descripción, logo y los demás datos disponibles en su perfil.
+- Revisá cómo está estructurada la sección Contenidos y cómo se identifican los perfiles de cada programa.
+- Utilizá el perfil existente del programa correspondiente. No crees fichas duplicadas ni inventes información.
+- La vinculación debe resolverse dinámicamente a partir del programa indicado en la planilla, de modo que cambie automáticamente cuando cambie la próxima emisión.
+- Si no existe un perfil para el programa indicado o no hay una forma clara de relacionarlo con su ficha, consultame antes de inventar una solución.
+- El enlace debe ser visualmente identificable como interactivo, mantener la identidad visual del sitio y funcionar correctamente en computadoras y celulares.
+
+**Criterios de implementación**
+
+Si no podés acceder a la planilla, faltan datos o existen varias interpretaciones posibles, consultame antes de implementar esta parte.
+
+No expongas credenciales ni información privada. Utilizá únicamente los mecanismos de acceso autorizados.
+
+### B. COMUNIDAD
+
+#### 1. Beneficios
+
+La fuente de datos de los beneficios de la comunidad es esta planilla:
+
+https://docs.google.com/spreadsheets/d/1T7-2AKnZ1Ss7LwBhUYtFCkPZxjxFTJ3yF6EhMgFnD7M/edit?gid=0#gid=0
+
+- Revisá la estructura de la planilla e identificá los campos que corresponden a cada comercio y su beneficio.
+- Utilizá los datos reales para alimentar la sección.
+- No inventes nombres, descuentos, descripciones ni enlaces.
+- Conservá el diseño actual de la sección y su organización, salvo los cambios expresamente solicitados.
+
+#### 2. Logos de los comercios
+
+- Intentá incorporar el logo de cada comercio utilizando los recursos de la columna 5, identificada como «Gráficas», de la planilla anterior.
+- Verificá que cada imagen corresponda al comercio correcto.
+- Si un recurso no está disponible, no se puede visualizar o no corresponde claramente al comercio, no lo reemplaces por una imagen inventada.
+- Informame qué elementos quedaron pendientes.
+- Optimizá el tamaño y la presentación de los logos sin deformarlos.
+
+#### 3. Geolocalización
+
+- Desactivá y ocultá temporalmente la geolocalización de los comercios.
+- No elimines definitivamente su implementación ni los datos asociados.
+
+#### 4. Mi pase
+
+Como la sección «Mi pase» estará oculta al público:
+
+- Quitá de la sección Comunidad los elementos visuales, accesos y contenidos que correspondan exclusivamente a Mi pase.
+- No elimines los datos ni la funcionalidad subyacente que pueda ser necesaria para reactivarla.
+- Evitá dejar espacios vacíos, enlaces rotos o elementos que hagan referencia a una sección que ya no está visible.
+
+#### 5. Restricción importante
+
+El resto de la sección Comunidad está aprobado: **no lo modifiques**.
+
+No cambies su diseño, estructura, textos, colores, disposición ni funcionalidades que no estén expresamente mencionados en este pedido.
+
+Si detectás un problema adicional, informámelo por separado en lugar de modificarlo unilateralmente.
+
+### C. CONTENIDOS
+
+La fuente de datos de esta sección es la misma planilla utilizada para el contador «Próxima parada»:
+
+https://docs.google.com/spreadsheets/d/1sf038ryCAifTFDUtAlhzYzwXquH3moezDdh43rLs2to/edit?gid=0#gid=0
+
+#### 1. Revisión de los datos
+
+- Analizá todas las columnas de la planilla, no solamente las que se utilizan actualmente.
+- Identificá qué información contiene cada columna y cómo podría utilizarse para construir o alimentar los perfiles de los programas.
+- Evaluá si los encabezados, los datos, los formatos y la organización de las columnas son adecuados y consistentes.
+- Detectá datos faltantes, duplicados, inconsistencias, formatos incorrectos o columnas que puedan resultar confusas.
+- Informame si la estructura actual está bien o si convendría mejorarla. Explicá qué cambiarías y por qué.
+- **No modifiques la estructura ni los datos de la planilla sin consultarme previamente.**
+
+#### 2. Información de los programas
+
+- Utilizá la información disponible en la planilla como fuente de datos para esta sección.
+- En el menú existente de Contenidos, incorporá debajo del título de cada programa su descripción y su logo.
+- Mantené la estructura y el diseño general del menú existente. No lo rediseñes ni reorganices sin consultarme.
+- Respetá las proporciones de los logos y asegurate de que las descripciones sean legibles tanto en computadoras como en celulares.
+- Si la planilla no contiene la descripción, el logo o algún dato necesario, no lo inventes. Indicame qué información falta.
+- Si no podés identificar con certeza qué columna corresponde a cada dato, consultame antes de implementarlo.
+
+#### 3. Vinculación con la Home
+
+Los perfiles de los programas deben poder vincularse con el contador «Próxima parada» de la Home.
+
+- El programa indicado como próximo en la planilla debe enlazar con su perfil correspondiente en Contenidos.
+- La vinculación debe ser consistente y evitar perfiles duplicados.
+- Aprovechá la estructura de datos existente siempre que sea posible.
+
+#### 4. Alcance y restricciones
+
+Por ahora, el objetivo es mejorar la información de los programas y preparar su vinculación con la Home.
+
+No realices cambios adicionales de diseño, estructura o funcionalidades en Contenidos sin consultarme.
+
+### D. CONTACTO
+
+**Dejá la sección Contacto exactamente como está.**
+
+- No modifiques su diseño, estructura, textos, colores, disposición ni funcionalidades.
+- No apliques cambios particulares en esta sección.
+- La única intervención permitida es verificar que los banners cuadrados de la Home redirijan correctamente a Contacto, sin modificar la sección de destino.
+
+## 5. Secciones que deben permanecer ocultas
+
+Ocultá temporalmente:
+
+- Noticias
+- Tienda
+- Mi pase
+
+Revisá la navegación, los enlaces, los botones, las rutas y los accesos directos para evitar que estas secciones sigan apareciendo al público.
+
+La ocultación debe ser reversible y no debe implicar borrar información ni desmantelar funcionalidades existentes.
+
+No alcanza con ocultar un enlace del menú si la sección sigue expuesta mediante otros accesos públicos. Verificá también las rutas directas y los enlaces internos que correspondan.
+
+No implementes mecanismos de autenticación nuevos ni modifiques permisos de acceso sin consultarme.
+
+## 6. Verificación y entrega
+
+Antes de dar el trabajo por terminado:
+
+1. Comprobá que todos los cambios solicitados estén implementados.
+2. Verificá que Home, Comunidad, Contenidos y Contacto funcionen correctamente y se adapten a distintos tamaños de pantalla.
+3. Comprobá que Noticias, Tienda y Mi pase estén ocultas al público y que sus datos se conserven.
+4. Validá que la playlist de YouTube se muestre correctamente.
+5. Verificá el funcionamiento del contador «Próxima parada», incluida la cuenta regresiva y el enlace al perfil del programa correspondiente.
+6. Comprobá que los beneficios y logos de los comercios coincidan con la información de su planilla.
+7. Verificá que Contenidos muestre los títulos, descripciones y logos de los programas según los datos disponibles.
+8. Incluí en el informe una evaluación de todas las columnas de la planilla de Contenidos, con los problemas detectados y las mejoras sugeridas.
+9. Confirmá que la sección Comunidad no haya sufrido cambios ajenos a lo solicitado.
+10. Confirmá que Contacto permanezca sin modificaciones.
+11. Revisá enlaces, errores de consola, recursos faltantes y posibles regresiones.
+12. No afirmes que verificaste algo si no pudiste probarlo efectivamente.
+
+### Informe final
+
+Al terminar, entregame un resumen claro con:
+
+- Cambios realizados.
+- Archivos modificados.
+- Optimizaciones técnicas aplicadas.
+- Pruebas realizadas y resultados.
+- Evaluación de todas las columnas de la planilla de Contenidos.
+- Problemas pendientes o limitaciones de acceso a las planillas.
+- Dudas que requieran mi decisión.
+
+**Instrucción final:** si una tarea depende de información que no podés obtener, no la reemplaces por una solución inventada. Avanzá con las tareas independientes que estén claras y consultame puntualmente por los bloqueos restantes. Respetá el alcance definido y no amplíes el trabajo por iniciativa propia.

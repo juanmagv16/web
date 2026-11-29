@@ -1,0 +1,141 @@
+# SUBE CANAL — AJUSTES EN CONTENIDOS
+
+## Objetivo
+
+Trabajá sobre la sección Contenidos de la web actual de SUBE Canal. Necesito corregir la interpretación de la planilla de programación, mejorar la presentación de los conductores y ajustar la información que aparece tanto en los perfiles individuales como en la programación.
+
+No reconstruyas la sección desde cero ni elimines funcionalidades existentes que no estén incluidas en este pedido.
+
+### Regla principal: consultar antes de decidir
+
+Ante cualquier ambigüedad sobre los datos, las planillas o la presentación visual, preguntame antes de implementar una solución.
+
+Si necesitás los enlaces de Google Sheets, preguntame cuáles son o confirmá si siguen siendo los mismos. No supongas que los enlaces anteriores continúan vigentes.
+
+No modifiques las planillas ni sus datos sin autorización.
+
+## 1. Interpretación de la planilla de programación
+
+Hay un problema con la lectura de la información de algunos programas, especialmente **Umbrales y Especiales**.
+
+Necesito que revises en profundidad cómo el código interpreta la planilla correspondiente.
+
+Analizá:
+- Qué planilla se está utilizando.
+- Qué columnas se leen.
+- Cómo se identifican los programas.
+- Cómo se relacionan los nombres con las descripciones, conductores, columnistas y equipos de producción.
+- Si existen diferencias en la estructura de los registros de Umbrales y Especiales.
+- Si hay campos vacíos, nombres de columnas diferentes o formatos que el código no esté contemplando.
+- Si el problema está en la lectura de Sheets, en la interpretación de los datos o en la forma en que se muestran.
+
+No resuelvas el problema agregando información manualmente al código si los datos ya están disponibles en la planilla.
+
+Si necesitás que te comparta el enlace o que confirme cuál es la planilla vigente, preguntame.
+
+Antes de cambiar la estructura de lectura, explicame qué está fallando y cómo proponés solucionarlo.
+
+## 2. Renglón «Conduce»
+
+Quiero mejorar la presentación del renglón que muestra quién conduce cada programa.
+
+### A. Presentación visual
+- Darle un poco más de protagonismo.
+- Evaluar la posibilidad de utilizar el color verde de SUBE para resaltarlo.
+- Mantener una jerarquía visual clara respecto del título y la descripción.
+- Conservar la coherencia con el diseño general de la programación.
+
+No cambies la paleta de colores fuera de este ajuste sin consultarme.
+
+### B. Ubicación
+Actualmente, el renglón «Conduce» se muestra encima del logo del programa y ocupa espacio que debería aprovecharse para el contenido.
+
+Quiero que pase a ubicarse **encima de la descripción del programa y debajo del título**, sin superponerse al logo.
+
+Revisá la distribución de los elementos para conseguirlo tanto en escritorio como en teléfonos.
+
+## 3. Eliminar texto de frecuencia
+
+Eliminar de la presentación de los programas el renglón:
+
+**«Cada dos semanas, alterna con...»**
+
+Voy a incorporar esa información directamente en la descripción de cada programa.
+
+Por lo tanto:
+- No mostrar más ese renglón en las tarjetas o presentaciones de programación.
+- No reemplazarlo por otro texto.
+- No modificar los datos originales de la planilla.
+- Verificar que su eliminación no afecte la lectura del resto de la información.
+
+## 4. Programa Umbrales
+
+Umbrales no está mostrando correctamente toda la información.
+
+Necesito:
+- Incorporar el renglón «Conduce: [nombre o nombres]».
+- Obtener los nombres de la planilla correspondiente.
+- Aplicar el mismo formato, tamaño de tipografía, jerarquía visual y tratamiento que utiliza el resto de los programas en Programación.
+- Ubicar el renglón de conductores debajo del título y encima de la descripción, sin superponerse al logo.
+
+No escribas los nombres manualmente ni inventes información. Si no podés identificar los conductores en la planilla, consultame.
+
+## 5. Programa Especiales
+
+Revisar la lectura de datos de Especiales desde la planilla.
+
+- Identificar por qué no se está interpretando correctamente.
+- Comprobar que el programa se identifique y se muestre correctamente.
+- Leer la información disponible desde la fuente de datos.
+- Mantener el mismo criterio visual y de presentación que los demás programas, cuando corresponda.
+
+No completes manualmente los datos ni crees excepciones sin antes revisar la estructura de la planilla.
+
+## 6. Perfiles individuales de los programas
+
+Cuando una persona ingrese al perfil individual de un programa, quiero reorganizar la información.
+
+### A. Descripción
+- Mostrar la descripción del programa en una sola línea visual, siempre que el ancho disponible lo permita.
+- Evitar que se distribuya innecesariamente en varios bloques o renglones.
+- Mantener una presentación responsive: en teléfonos puede ocupar más de una línea si es necesario para conservar la legibilidad.
+- Obtener la descripción de la planilla correspondiente.
+
+No recortes el texto ni elimines contenido para forzar una sola línea.
+
+### B. Bloque de equipo
+Actualmente quiero reorganizar la información de Conductores, Columnistas y Producción.
+
+En lugar de mostrarlos como elementos separados, quiero **un solo bloque de información** que reúna las tres categorías:
+
+- Conductor / Conductores
+- Columnista / Columnistas
+- Producción
+
+Este bloque debe ubicarse **entre la descripción del programa y el reproductor de YouTube**.
+
+Requisitos:
+- Mantener diferenciadas las categorías dentro del mismo bloque.
+- Obtener los nombres desde la planilla correspondiente.
+- No generar hipervínculos a redes sociales, salvo que ya exista una funcionalidad que deba conservarse y me consultes antes de modificarla.
+- No mostrar categorías vacías ni inventar nombres.
+- Mantener una presentación ordenada y legible en escritorio y teléfonos.
+
+Antes de modificar la estructura de datos, revisá si la planilla actual permite obtener toda esta información. Si no es posible identificar correctamente los campos, preguntame cómo interpretarlos.
+
+## 7. Verificación final
+
+Al terminar, comprobá especialmente:
+
+- Que la planilla se interprete correctamente.
+- Que Umbrales muestre sus conductores y su información.
+- Que Especiales obtenga sus datos de la planilla.
+- Que el renglón «Conduce» tenga la ubicación y el tratamiento visual solicitados.
+- Que ya no aparezca «Cada dos semanas, alterna con...».
+- Que los perfiles individuales muestren la descripción y el bloque de equipo en el orden indicado.
+- Que el reproductor de YouTube siga funcionando.
+- Que la presentación sea correcta en escritorio y teléfonos.
+
+Informame qué modificaste, qué archivos tocaste, qué pruebas realizaste y qué quedó pendiente.
+
+No afirmes que un programa está corregido si no pudiste verificar que sus datos se obtienen correctamente desde Google Sheets.

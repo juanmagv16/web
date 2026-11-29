@@ -1,0 +1,93 @@
+# SUBE CANAL — AJUSTES GENERALES Y HEADER
+
+## Objetivo
+
+Trabajá sobre la versión actual de la web de SUBE Canal. Quiero realizar ajustes visuales y técnicos para mejorar la experiencia de navegación en todos los dispositivos.
+
+No reconstruyas el sitio ni modifiques funcionalidades que ya funcionan correctamente.
+
+### Regla principal: consultar antes de decidir
+
+Ante cualquier ambigüedad, sugerencia o cambio que no esté expresamente definido en este pedido, preguntame antes de implementarlo.
+
+Si necesitás enlaces de Google Sheets, confirmar fuentes de datos o tomar decisiones de diseño, consultame. No supongas que los enlaces anteriores siguen vigentes.
+
+## 1. Ajustes generales para todos los dispositivos
+
+### A. Textura de fondo
+- Optimizar el tamaño de la textura utilizada como fondo del sitio.
+- Revisar las dimensiones, resolución, peso del archivo y forma de aplicación.
+- Buscar un equilibrio entre calidad visual, rendimiento y velocidad de carga.
+- Evitar que la textura se vea pixelada, deformada, demasiado grande o excesivamente repetida.
+- Comprobar su visualización en escritorio, tablets y teléfonos.
+
+No reemplaces la textura actual por otra imagen ni cambies su identidad visual sin consultarme.
+
+### B. Legibilidad tipográfica
+Quiero mejorar la legibilidad de los textos en todo el sitio.
+
+Revisá especialmente:
+- Contraste entre tipografía y fondo.
+- Colores utilizados para títulos, bajadas, descripciones y textos secundarios.
+- Tamaños de fuente.
+- Interlineado.
+- Interletrado (letter-spacing).
+- Pesos tipográficos.
+- Jerarquía visual entre títulos, subtítulos y textos informativos.
+
+El objetivo es que la web mantenga su identidad visual, pero que la lectura resulte más cómoda y clara.
+
+Prestá especial atención a la tipografía Anton y a su comportamiento en textos largos o de menor tamaño.
+
+No cambies arbitrariamente la paleta de colores ni reemplaces la tipografía. Proponé ajustes dentro de la identidad visual existente. Si considerás necesario hacer cambios más importantes, consultame antes.
+
+### C. Integración con Google Sheets
+Revisá si cada sección del sitio está interpretando correctamente la información de sus respectivas planillas.
+
+- Identificá qué planilla utiliza cada sección.
+- Revisá qué columnas se leen y cómo se utilizan.
+- Comprobá que los datos se correspondan correctamente con lo que se muestra en la web.
+- Detectá campos que no se estén interpretando, datos que se estén omitiendo o asociaciones incorrectas.
+- Evitá duplicar información manualmente en el código cuando ya existe en una planilla.
+
+Si necesitás los enlaces de las planillas, preguntame cuáles son. También consultame si necesitás confirmar si siguen siendo las mismas que utilizábamos anteriormente.
+
+No modifiques las planillas, sus columnas ni sus datos sin mi autorización.
+
+## 2. Header
+
+### A. Widget de clima y hora
+Quiero aumentar el tamaño del widget que muestra el clima y la hora en el header.
+
+- Revisá sus dimensiones actuales.
+- Aumentá su tamaño para que tenga una presencia visual equivalente a la de las secciones del menú.
+- Mantené una distribución equilibrada dentro del header.
+- Evitá que el widget desplace, comprima o tape otros elementos.
+- Comprobá su adaptación en escritorio y teléfonos.
+
+Si la referencia de tamaño de las secciones del menú no resulta clara al revisar el diseño, preguntame antes de definir las dimensiones.
+
+### B. Incorporar el día de la semana
+Agregar el día de la semana a la información temporal del widget.
+
+- Mostrar el día correspondiente a la fecha actual.
+- Mantener actualizada la información automáticamente.
+- Utilizar el horario local de Argentina (La Plata).
+- Revisar cómo se distribuyen la hora, el día y el clima para que la información sea clara y ordenada.
+- Comprobar que no se superpongan los elementos en pantallas pequeñas.
+
+No alteres la fuente de información del clima ni su funcionamiento actual.
+
+## 3. Verificación final
+
+Al terminar:
+- Revisá el sitio en escritorio, tablet y teléfono.
+- Comprobá que la textura se visualice correctamente.
+- Verificá la legibilidad de los textos.
+- Revisá el tamaño y la distribución del widget.
+- Confirmá que el día y la hora sean correctos.
+- Comprobá que las integraciones con Google Sheets funcionen correctamente.
+
+Informame qué modificaste, qué archivos tocaste, qué pruebas realizaste y qué cuestiones quedaron pendientes.
+
+Empezá por la auditoría. Si encontrás decisiones que requieren mi aprobación, preguntame antes de implementarlas.

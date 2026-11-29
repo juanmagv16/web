@@ -1,0 +1,92 @@
+# SUBE CANAL — AJUSTES EN COMUNIDAD
+
+## Objetivo
+
+Trabajá sobre la sección Comunidad de la web actual de SUBE Canal. Quiero corregir la lectura de los logos desde Google Sheets y mejorar la comunicación de los sorteos y del contacto por correo electrónico.
+
+Conservá la estructura y las funcionalidades existentes siempre que sea posible.
+
+### Regla principal: consultar antes de decidir
+
+Si falta información o hay distintas alternativas posibles, preguntame antes de implementar los cambios.
+
+No inventes textos, enlaces ni datos. No modifiques las planillas sin autorización.
+
+## 1. Logos de comercios
+
+Los logos de los comercios no se actualizaron correctamente. Necesito que la web los lea desde la planilla de Google Sheets correspondiente.
+
+Revisá la integración actual y detectá por qué no se están actualizando.
+
+Verificá:
+- Qué planilla está utilizando la sección.
+- Qué columna contiene la información de los logos.
+- Cómo se construyen las rutas o enlaces a las imágenes.
+- Si los datos de la planilla se están leyendo correctamente.
+- Si existe algún problema de caché que impida mostrar las imágenes actualizadas.
+- Si las imágenes tienen permisos de acceso o formatos incompatibles.
+- Si el código está utilizando datos anteriores o imágenes escritas manualmente.
+
+El objetivo es que los logos que se muestran en Comunidad correspondan a los datos actuales de la planilla y que, cuando se actualicen allí, la web pueda reflejar esos cambios.
+
+Si necesitás el enlace de la planilla, preguntame cuál es o confirmá si sigue siendo el mismo que utilizábamos anteriormente.
+
+No reemplaces los logos por imágenes de ejemplo ni mantengas imágenes estáticas si la intención es que se actualicen desde Sheets.
+
+## 2. Sorteos
+
+Actualmente hay un espacio destinado a comunicar los sorteos mensuales.
+
+Quiero reemplazar el título actual por:
+
+**SORTEOS EXCLUSIVOS PARA PASAJERXS**
+
+También quiero mejorar la descripción que acompaña ese título.
+
+Antes de modificarla, preguntame qué quiero comunicar exactamente. No inventes una descripción ni publiques un texto definitivo sin mi aprobación.
+
+Una vez definido el texto:
+- Mantené una presentación visual coherente con Comunidad.
+- Buscá que el título tenga protagonismo.
+- Asegurá que la descripción sea clara y legible.
+- Conservá el espacio y la funcionalidad existente, salvo que haya una razón técnica para modificarlos.
+
+No agregues premios, fechas, condiciones ni mecanismos de participación que no te haya proporcionado.
+
+## 3. Comunicación sobre correos electrónicos
+
+Actualmente existe un botón o acceso con el texto:
+
+«¿Necesitás cambiar el mail asociado...?»
+
+Quiero mejorar su comunicación para que las personas entiendan rápidamente qué hacer cuando no reciben nuestros correos.
+
+La idea inicial es utilizar un mensaje más directo, en esta línea:
+
+**«Si no te llegan nuestros correos, hacé esto»**
+
+Pero antes de reemplazar el texto, consultame si quiero utilizar esa frase u otra alternativa.
+
+También revisá:
+- Cómo destacar un poco más visualmente este acceso.
+- Si conviene modificar el fondo, el contraste o el tratamiento del botón.
+- Cómo mantenerlo visible sin competir con los beneficios y los comercios.
+- Que el destino y el funcionamiento actual sigan siendo los mismos.
+
+No modifiques el proceso para cambiar el correo asociado ni agregues pasos nuevos.
+
+Si el texto actual hace referencia a una acción distinta de la que interpreto, explicame qué función cumple y preguntame antes de modificarlo.
+
+## 4. Verificación final
+
+Al finalizar:
+- Comprobá que los logos se lean desde la planilla y se actualicen correctamente.
+- Verificá que los enlaces e imágenes funcionen.
+- Confirmá que el título de sorteos sea el solicitado.
+- Revisá la descripción aprobada.
+- Comprobá el nuevo mensaje sobre los correos electrónicos.
+- Verificá la adaptación en escritorio y teléfonos.
+
+Informame qué modificaste, qué archivos tocaste, qué pruebas realizaste y qué quedó pendiente.
+
+No afirmes haber corregido la actualización de los logos si no pudiste comprobar que efectivamente se leen desde Google Sheets.

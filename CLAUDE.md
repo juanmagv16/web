@@ -2,6 +2,8 @@
 
 Instrucciones para Claude (Claude Code o claude.ai) y para cualquier persona que toque este repositorio. Leelas antes de cambiar algo.
 
+**Contexto completo:** `docs/HISTORIAL.md` tiene la cronología, las decisiones ya tomadas, los datos técnicos y los pendientes. Leelo al empezar una sesión nueva. Los pedidos originales de Nahuel están en `docs/pedidos-nahuel/` y los informes de cada entrega en `docs/CAMBIOS-*.md`.
+
 ## Quiénes y dónde
 
 - **Web oficial:** `subecanal/web` → https://subecanal.com.ar. La administra Nahuel. **Nunca subir cambios directo ahí** (ni push, ni commits): los cambios se le entregan para que él los revise (hoy, zip + instrucciones; a futuro, pull request desde la web de prueba si él lo acepta).
@@ -14,7 +16,7 @@ Instrucciones para Claude (Claude Code o claude.ai) y para cualquier persona que
 2. **No modificar las planillas de Google.** Se leen, nunca se escriben.
 3. **No inventar textos ni datos.** Si falta un dato (logo, descripción, nombre), se avisa como pendiente; no se completa a mano.
 4. **No afirmar que algo funciona sin verificarlo.** En particular, la lectura de Google Sheets y Drive: si no se pudo probar en vivo, decirlo.
-5. **Al terminar, informar:** qué se modificó, qué archivos, qué pruebas se hicieron y qué queda pendiente (ver como ejemplo `CAMBIOS-03-11.md`).
+5. **Al terminar, informar:** qué se modificó, qué archivos, qué pruebas se hicieron y qué queda pendiente (ver como ejemplo `docs/CAMBIOS-03-11.md`).
 6. Mantener la estética SUBE: Anton para títulos, menú, botones y etiquetas; Roboto para textos largos; verde lima como acento. No cambiar la paleta ni las fuentes sin que lo pidan.
 
 ## Seguridad
@@ -78,12 +80,13 @@ Antes de dar por terminado un cambio:
 - El zip lleva **solo los archivos nuevos o cambiados** (GitHub acepta hasta 100 por subida), **con sus carpetas**, incluida `.github/`, y una copia a la vista de `publicar-sitio.yml` por si `.github` no se sube al arrastrar.
 - **No incluir `CNAME`** (el dominio de la oficial) ni datos de prueba.
 - Dejar `REDACCION_EN_MENU = False`.
-- Acompañar con `INSTRUCCIONES.md` (cómo subirlo, paso a paso) y un informe `CAMBIOS-<fecha>.md`.
+- Acompañar con `INSTRUCCIONES.md` (cómo subirlo, paso a paso) y un informe `docs/CAMBIOS-<fecha>.md`.
 
 ## Pendientes conocidos
 
+- **Lista completa y actualizada en `docs/HISTORIAL.md`, sección 6.** Al terminar un trabajo, actualizala ahí.
 - Logos de programas en Drive compartidos como privados: hay que pasarlos a «Cualquier persona con el vínculo: Lector».
 - Supabase: activar Redacción (SQL `03`, función `redaccion`, Secrets) y agregar el dominio oficial en Authentication → URL Configuration. Ver `supabase/LEEME.md`.
 - Supabase: correr `supabase/04-comercio-resumen.sql` para que cada comercio vea sus verificaciones.
-- Textos por definir y mejoras que quedaron afuera: ver `CAMBIOS-10-11.md`.
+- Textos por definir y mejoras que quedaron afuera: ver `docs/CAMBIOS-10-11.md`.
 - GitHub avisa que algunas acciones del workflow usan Node 20 (obsoleto): actualizarlas.
