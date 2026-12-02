@@ -1899,3 +1899,12 @@ a.program-ig-chip:hover{ color: var(--lime); border-color: rgba(193,255,0,0.35);
   .prog-detail{ flex-direction: column; gap: 10px; }
   .prog-detail .schedule-logo{ order: 2; height: 48px; max-width: 96px; }
 }
+
+/* ---------- Mi pase: atajo en el celular y resumen del comercio (2/12) ---------- */
+.pase-atajo{ margin-top: 20px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card); }
+.pase-atajo summary{ cursor: pointer; padding: 14px 18px; font-weight: 500; color: var(--white); }
+.pase-atajo summary:hover{ color: var(--lime); }
+.pase-atajo-body{ padding: 0 18px 16px; color: var(--grey); font-size: 0.94rem; line-height: 1.55; }
+.pase-atajo-body p{ margin: 0 0 8px; }
+.pase-atajo-body strong{ color: var(--white); }
+.pase-stats--comercio{ margin-top: 16px; }

@@ -52,7 +52,7 @@ NAV_ITEMS = [
 # sacala de esta lista y regenerá el sitio (python3 build_site.py):
 # vuelven su link en el menú, sus accesos y su página completa.
 # Mientras está oculta, su página redirige a la Home y no aparece en Google.
-SECCIONES_OCULTAS = {"tienda"}
+SECCIONES_OCULTAS = {"noticias", "tienda"}
 
 
 def visible(seccion):
@@ -126,6 +126,9 @@ def page_html(title, description, body, depth, active, extra_scripts=None, body_
 <title>{title}</title>
 <meta name="description" content="{description}">{robots}
 <link rel="icon" href="{u}assets/logo.png">
+<link rel="manifest" href="{u}mi-pase.webmanifest">
+<link rel="apple-touch-icon" href="{u}assets/icono-192.png">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="{u}assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
