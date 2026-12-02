@@ -1,0 +1,48 @@
+name: Traer logos de Drive (una vez)
+on:
+  push:
+    branches: [traer-logos]
+permissions:
+  contents: write
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: traer-logos
+      - name: Bajar la carpeta pública de Drive
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, os, html
+          CARPETA = "1siR41XtGziSJDkf5R6Mb43R3vO2gXpvm"
+          def get(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read(), r.headers.get("Content-Type", "")
+          pagina, _ = get("https://drive.google.com/embeddedfolderview?id=" + CARPETA)
+          pagina = pagina.decode("utf-8", "replace")
+          os.makedirs("logos-drive", exist_ok=True)
+          entradas = re.findall(r'href="https://drive\.google\.com/file/d/([\w-]+)/[^"]*".*?class="flip-entry-title">(.*?)<', pagina, re.S)
+          print("Archivos encontrados:", len(entradas))
+          for fid, nombre in entradas:
+              nombre = html.unescape(nombre).strip().replace("/", "-")
+              for u in ("https://drive.usercontent.google.com/download?id={}&export=download&confirm=t".format(fid),
+                        "https://drive.google.com/uc?export=download&id={}".format(fid)):
+                  try:
+                      datos, tipo = get(u)
+                  except Exception as e:
+                      print("  error", nombre, e); continue
+                  if "text/html" not in tipo:
+                      open(os.path.join("logos-drive", nombre), "wb").write(datos)
+                      print("  OK", nombre, len(datos), "bytes", tipo); break
+              else:
+                  print("  NO SE PUDO", nombre)
+          PY
+      - name: Guardar en la rama
+        run: |
+          git config user.name "Logos (automático)"
+          git config user.email "actions@users.noreply.github.com"
+          git add logos-drive
+          git commit -m "Logos bajados de Drive" || echo "nada para guardar"
+          git push
