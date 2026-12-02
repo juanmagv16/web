@@ -34,7 +34,7 @@ Informe para Nahuel. Cómo subirla: **INSTRUCCIONES.md**.
 - Noticias y Tienda ocultas. No se generan las páginas de las notas.
 - El panel de Redacción viene incluido, sin botón en ningún lado y sin activar.
 
-**Logos de los programas:** se suman los 8 logos que mandó el equipo (Streaming Copa, Marcando la cancha, FIN, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales). Se muestran sin el fondo blanco, sobre el negro de la web, todos en un espacio del mismo tamaño para que el texto quede alineado. Umbrales conserva su fondo blanco porque su letra azul oscuro no se lee sobre negro (si hay una versión clara, se reemplaza). Quedan como respaldo: si el logo de Drive de la planilla no se puede bajar, la web usa estos. La programación toma la última lectura real de la planilla (3/11).
+**Logos de los programas:** se suman los 8 logos que mandó el equipo (Streaming Copa, Marcando la cancha, FIN, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales). Se muestran sin el fondo blanco, sobre el negro de la web, todos en un espacio del mismo tamaño para que el texto quede alineado. Umbrales conserva su fondo blanco porque su letra azul oscuro no se lee sobre negro (si hay una versión clara, se reemplaza). Van en `assets/programas-propios/` y **tienen prioridad sobre los de Drive**: la actualización automática usa estos y no baja los de la planilla. Para cambiar un logo más adelante, se reemplaza el archivo en esa carpeta (o se borra, y vuelve a usarse el de Drive). La programación toma la última lectura real de la planilla (3/11).
 
 **Arreglos:** la limpieza de logos ya no corta la publicación cuando encuentra una carpeta (es lo que la frenó en la web de prueba el 3/11).
 
@@ -76,7 +76,7 @@ No trae `CNAME`.
   - Excel de socios al día;
   - alta de comercios;
   - SQL 04 (opcional).
-- Logos de programas en Drive como privados: mientras sigan así, la web usa los logos que vienen en el zip. Si se comparten, conviene que en Drive estén estos mismos archivos.
+
 - En la planilla:
   - link de la playlist de Umbrales cortado;
   - «Juan Pelis» (¿Juan Velis?);

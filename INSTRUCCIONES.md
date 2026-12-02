@@ -54,7 +54,7 @@ Mi pase usa la misma cuenta de Supabase que la versión de prueba (proyecto `sub
 
 ## Planillas
 
-Siguen siendo las mismas dos (Comercios y Programación), compartidas como **«Cualquier persona con el vínculo: Lector»**. Los logos de Drive también tienen que estar compartidos así; hoy varios logos de programas están privados y no se pueden bajar.
+Siguen siendo las mismas dos (Comercios y Programación), compartidas como **«Cualquier persona con el vínculo: Lector»**. Los logos de comercios de Drive también tienen que estar compartidos así. Los logos de los programas ahora salen de la carpeta `assets/programas-propios/` (los entregó el equipo): para cambiar uno, se reemplaza el archivo ahí.
 
 ## Interruptores (en `build_site.py`)
 
