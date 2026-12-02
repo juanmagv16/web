@@ -42,7 +42,7 @@ Menú final: **Comunidad, Contenidos, Contacto, Mi pase**.
 
 ## 3. Archivos
 
-El zip trae 84 archivos nuevos o cambiados, más `PEGAR-publicar-sitio.yml`. Los principales:
+El zip trae 92 archivos nuevos o cambiados, más `PEGAR-publicar-sitio.yml`. Los principales:
 
 - `.github/workflows/publicar-sitio.yml`
 - `build_site.py`, `style.css` y las páginas `.html` regeneradas
