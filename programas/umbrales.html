@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Umbrales · SUBE</title>
-<meta name="description" content="Umbrales — programa de SUBE. Playlist, quiénes lo hacen y redes.">
+<title>umbrales · SUBE</title>
+<meta name="description" content="umbrales — programa de SUBE. Playlist, quiénes lo hacen y redes.">
 <link rel="icon" href="../assets/logo.png">
+<link rel="manifest" href="../mi-pase.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icono-192.png">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="../assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,12 +19,13 @@
 
 <header class="site-header">
   <div class="wrap">
-    <div class="header-weather" id="header-weather" aria-live="polite" hidden></div>
+    <div class="header-weather" id="header-weather" role="group" hidden></div>
     <a href="../index.html" class="brand"><img src="../assets/logo.png" alt="Sube Canal" width="269" height="104"></a>
     <nav class="nav-links" id="nav-links">
       <a href="../comunidad.html">Comunidad</a>
       <a href="../contenidos.html" class="is-current">Contenidos</a>
       <a href="../contacto.html">Contacto</a>
+      <a href="../mi-pase.html" class="nav-pass">Mi pase</a>
     </nav>
     <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -37,9 +41,9 @@
     <div class="wrap">
       <a class="back-link" href="../contenidos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Volver a Contenidos</a>
       <div class="program-title">
-        <div>
+        <img class="program-logo" src="../assets/programas/umbrales.webp?v=6f1c7de7" alt="Logo de umbrales" decoding="async"><div>
           <p class="eyebrow">Programa</p>
-          <h1>Umbrales</h1>
+          <h1>umbrales</h1>
         </div>
       </div>
       <p class="program-subtitle">Conversaciones íntimas con personas que se animan a cruzar sus propios límites, explorar nuevas formas de crear y habitar la escena, y compartir aquello que las mueve.</p>
@@ -47,6 +51,7 @@
         <span class="program-schedule">On demand</span>
         
       </div>
+      <dl class="program-team" aria-label="Equipo del programa"><div class="team-row"><dt>Conductores</dt><dd><span class="team-name">Euge Gallo</span><span class="team-name">Juan Velis</span></dd></div><div class="team-row"><dt>Producción</dt><dd><span class="team-name">Nani Sanchez</span></dd></div></dl>
     </div>
   </section>
 
@@ -55,14 +60,12 @@
       <div class="video-embed">
         <iframe
           src="https://www.youtube.com/embed/1jeDglXnrqM?list=PLSOqo_jyCCX8"
-          title="Umbrales — SUBE"
+          title="umbrales — SUBE"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
-
-      <div class="program-info-grid"><div class="program-info-card"><h2>Conducen</h2><ul class="people-list"><li><a href="https://www.instagram.com/eugegallo._/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1"></circle></svg><span>Euge Gallo</span></a></li><li><a href="https://www.instagram.com/juan_velis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1"></circle></svg><span>Juan Velis</span></a></li></ul></div><div class="program-info-card"><h2>Producción</h2><ul class="people-list"><li><a href="https://www.instagram.com/nanisan___/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1"></circle></svg><span>Nani Sanchez</span></a></li></ul></div></div>
     </div>
   </section>
 
