@@ -37,6 +37,7 @@ Sitio estático: `build_site.py` genera todas las páginas `.html` a partir de p
 | Estilos | `style.css` (los ajustes nuevos van al final, en bloques con fecha) |
 | Lectura de planillas y logos de Drive | `scripts/sync_planillas.py` → `datos/comercios.json`, `datos/programacion.csv`, `datos/programas.json`, `assets/socios/planilla/`, `assets/programas/` |
 | Qué planillas se leen | `datos/fuentes.json` |
+| Logos de programas entregados por el equipo (tienen prioridad sobre Drive) | `assets/programas-propios/<slug>.webp` |
 | Noticias (notas en Markdown) | `redaccion/*.md` (formato en `redaccion/_plantilla.txt`) |
 | Panel de Redacción | `redaccion/index.html`, `assets/redaccion.*`, función `supabase/funciones/redaccion/` |
 | Mi pase (credencial, socios, comercios) | `mi-pase.html`, `credencial.html`, `assets/mi-pase*.js`, `supabase/` |
