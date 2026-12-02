@@ -2,7 +2,7 @@
 
 Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el proyecto desde Claude Code sin perder nada. Complementa a `CLAUDE.md` (reglas y mapa del código): **leé los dos antes de empezar**.
 
-Última actualización: 29/11/2026.
+Última actualización: 2/12/2026.
 
 ---
 
@@ -35,6 +35,7 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 | 3/11 | **Panel de Redacción propio** en `/redaccion` (reemplaza a Decap). **Versión definitiva** con los pedidos 1, 2 y 3 de Nahuel (generales y header, Comunidad, Contenidos) más Noticias, Mi pase y Redacción. Se entregó como zip de 81 archivos. En la web de prueba: Redacción visible en el menú y arreglo de la publicación automática (se cortaba por una carpeta vieja de logos). | `docs/CAMBIOS-03-11.md`, `INSTRUCCIONES.md` |
 | 9/11 | `CLAUDE.md` con reglas y guía del proyecto. | `CLAUDE.md` |
 | 10/11 | Análisis de Cenital, Futurock, Indie Hoy, Tiempo Argentino, Club La Nación, elDiarioAR y Gelatina. **Mejoras en la web de prueba:** Home jerarquizada, Comunidad en grilla con filtro por rubro, preguntas frecuentes, tarjetas de programas, Contacto con tres caminos, «Sumá tu comercio», cartel con QR, atajo de Mi pase en el celular y resumen de verificaciones para comercios. **Todavía no se entregaron a la oficial.** | `docs/CAMBIOS-10-11.md` |
+| 2/12 | Se confirma que la oficial sigue igual que el 30/10 (nunca se subió lo del 3/11). **Entrega «Mi pase»**: versión definitiva del 3/11 + Mi pase (con atajo y resumen del comercio), Noticias oculta, Redacción sin botón, arreglo de logos. Rama `entrega-mi-pase` en la web de prueba. | `docs/CAMBIOS-02-12.md` |
 | 17/11 | Pregunta: ¿replicar WordPress? Recomendación: **no migrar a WordPress** (costo de hosting, seguridad, rehacer todo). Conviene **ampliar el panel de Redacción a un panel de administración** (textos, imágenes, secciones del menú, usuarios con roles). Quedó esperando qué quiere poder editar el equipo primero. | sección 7 |
 
 ## 4. Decisiones tomadas (no volver a discutir sin motivo)
@@ -78,6 +79,10 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 - Programación: `1sf038ryCAifTFDUtAlhzYzwXquH3moezDdh43rLs2to`. Columnas: nombre, descripcion, logo, playlist, dia_semana, hora, frecuencia, frecuencia_dias, fecha_referencia, activo, temporada, instagram_a1, conductor_b1–b3, produccion_c1–c2, columnista_d1–d4.
 - Las dos tienen que estar compartidas como «Cualquier persona con el vínculo: Lector», y los logos de Drive también.
 
+**Banners de sponsors (Home)**
+- Cuadrados: 3 debajo de la franja; se ven hasta 357 px (compu) y 339 px (celular). Pedir 720 × 720 px.
+- Franja «Sponsors oficiales»: se arma con piezas: título 628 × 396 px y logos cuadrados con fondo transparente (se ven a 84 px; pedir 600 × 600 px).
+
 **Supabase**
 - Proyecto `tbxiihqlumvmiirmlkty`. La clave pública está en `assets/mi-pase-config.js` y es pública a propósito.
 - SQL, en orden:
@@ -103,7 +108,8 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 ## 6. Pendientes
 
 **Para Juanma o Nahuel (fuera del código)**
-- [ ] Confirmar que la versión definitiva del 3/11 esté subida en la oficial, con `.github/workflows/publicar-sitio.yml`, y que Actions tenga tilde verde.
+- [ ] Nahuel: subir la entrega del 2/12 (Mi pase) a la oficial, verificar `.github/workflows/publicar-sitio.yml` y que Actions tenga tilde verde.
+- [ ] Supabase para Mi pase en la oficial: Site URL del dominio, Excel de socios al día, alta de comercios.
 - [ ] Logos de programas en Drive como privados: pasarlos a «Cualquier persona con el vínculo: Lector». Afecta a Streaming Copa, Marcando la cancha, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales.
 - [ ] En la planilla:
   - link de la playlist de Umbrales cortado;
