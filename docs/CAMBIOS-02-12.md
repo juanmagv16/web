@@ -34,7 +34,7 @@ Informe para Nahuel. Cómo subirla: **INSTRUCCIONES.md**.
 - Noticias y Tienda ocultas. No se generan las páginas de las notas.
 - El panel de Redacción viene incluido, sin botón en ningún lado y sin activar.
 
-**Logos de los programas:** se suman los 8 logos que mandó el equipo (Streaming Copa, Marcando la cancha, FIN, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales). Se muestran sin el fondo blanco, sobre el negro de la web, todos en un espacio del mismo tamaño para que el texto quede alineado. Umbrales conserva su fondo blanco porque su letra azul oscuro no se lee sobre negro (si hay una versión clara, se reemplaza). Van en `assets/programas-propios/` y **tienen prioridad sobre los de Drive**: la actualización automática usa estos y no baja los de la planilla. Para cambiar un logo más adelante, se reemplaza el archivo en esa carpeta (o se borra, y vuelve a usarse el de Drive). La programación toma la última lectura real de la planilla (3/11).
+**Logos de los programas:** los 8 logos que preparó el equipo, en PNG con fondo transparente (Streaming Copa, Marcando la cancha, FIN, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales). Se muestran tal cual sobre el fondo de la web, todos en un espacio del mismo tamaño para que el texto quede alineado. Van en `assets/programas-propios/` y **tienen prioridad sobre los de Drive de la planilla**: para cambiar un logo más adelante, se reemplaza el archivo en esa carpeta (o se borra, y vuelve a usarse el de la planilla). La programación toma la última lectura real de la planilla (3/11).
 
 **Arreglos:** la limpieza de logos ya no corta la publicación cuando encuentra una carpeta (es lo que la frenó en la web de prueba el 3/11).
 
