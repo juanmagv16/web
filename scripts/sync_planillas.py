@@ -28,6 +28,7 @@ import csv
 import io
 import json
 import os
+import shutil
 import re
 import sys
 import unicodedata
@@ -39,6 +40,8 @@ SALIDA = os.path.join(ROOT, "datos", "comercios.json")
 LOGOS_DIR = os.path.join(ROOT, "assets", "socios", "planilla")
 LOGO_MAX = 640  # px del lado más largo (nítido también en pantallas de alta densidad)
 PROG_LOGOS_DIR = os.path.join(ROOT, "assets", "programas")
+# Logos que entrega el equipo: si hay uno acá, se usa en lugar del de Drive.
+PROG_LOGOS_PROPIOS = os.path.join(ROOT, "assets", "programas-propios")
 PROG_SALIDA = os.path.join(ROOT, "datos", "programas.json")
 
 
@@ -287,7 +290,16 @@ def sync_programacion(cfg):
         p = {"slug": slug, "nombre": nombre,
              "descripcion": f[c_desc].strip() if 0 <= c_desc < len(f) else "", "logo": ""}
         url = url_imagen(f[c_logo]) if 0 <= c_logo < len(f) else ""
-        if url:
+        propio = os.path.join(PROG_LOGOS_PROPIOS, slug + ".webp")
+        if os.path.isfile(propio):
+            # Logo entregado por el equipo (assets/programas-propios/): tiene
+            # prioridad sobre el de Drive, que no se baja.
+            os.makedirs(PROG_LOGOS_DIR, exist_ok=True)
+            shutil.copyfile(propio, os.path.join(PROG_LOGOS_DIR, slug + ".webp"))
+            p["logo"] = os.path.relpath(os.path.join(PROG_LOGOS_DIR, slug + ".webp"), ROOT).replace(os.sep, "/")
+            usados.add(slug + ".webp")
+            nota("Logo de programa propio, fila {} ({})".format(n, nombre))
+        elif url:
             try:
                 p["logo"] = guardar_logo(url, slug, PROG_LOGOS_DIR)
                 usados.add(os.path.basename(p["logo"]))

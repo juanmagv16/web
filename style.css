@@ -2115,3 +2115,15 @@ a.program-ig-chip:hover{ color: var(--lime); border-color: rgba(193,255,0,0.35);
   .hero--portada .cd-unit{ flex: 1 1 0; padding: 8px 4px; }
   .hero--portada .cd-num{ font-size: 1.25rem; }
 }
+
+/* ---------- Logos de programas sin fondo (2/12) ----------
+   Todos en un espacio del mismo tamaño, así el texto de al lado queda alineado. */
+.prog-detail .schedule-logo{ width: 104px; height: 64px; max-width: none; object-fit: contain; object-position: center; background: transparent; padding: 0; border-radius: 6px; }
+.program-logo{ background: transparent; padding: 0; width: 140px; height: 84px; max-width: none; object-fit: contain; }
+@media (max-width: 760px){
+  .prog-detail .schedule-logo{ width: 88px; height: 52px; }
+  .program-logo{ width: 104px; height: 64px; }
+}
+@media (max-width: 560px){
+  .prog-detail .schedule-logo{ width: 96px; height: 48px; object-position: left center; }
+}
