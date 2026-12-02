@@ -34,13 +34,15 @@ Informe para Nahuel. Cómo subirla: **INSTRUCCIONES.md**.
 - Noticias y Tienda ocultas. No se generan las páginas de las notas.
 - El panel de Redacción viene incluido, sin botón en ningún lado y sin activar.
 
+**Logos de los programas:** se suman los 8 logos que mandó el equipo (Streaming Copa, Marcando la cancha, FIN, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales). Quedan como respaldo: si el logo de Drive de la planilla no se puede bajar, la web usa estos. La programación toma la última lectura real de la planilla (3/11).
+
 **Arreglos:** la limpieza de logos ya no corta la publicación cuando encuentra una carpeta (es lo que la frenó en la web de prueba el 3/11).
 
 Menú final: **Comunidad, Contenidos, Contacto, Mi pase**.
 
 ## 3. Archivos
 
-El zip trae 75 archivos nuevos o cambiados, más `PEGAR-publicar-sitio.yml`. Los principales:
+El zip trae 84 archivos nuevos o cambiados, más `PEGAR-publicar-sitio.yml`. Los principales:
 
 - `.github/workflows/publicar-sitio.yml`
 - `build_site.py`, `style.css` y las páginas `.html` regeneradas
@@ -74,7 +76,7 @@ No trae `CNAME`.
   - Excel de socios al día;
   - alta de comercios;
   - SQL 04 (opcional).
-- Logos de programas en Drive como privados: pasarlos a «Cualquier persona con el vínculo: Lector».
+- Logos de programas en Drive como privados: mientras sigan así, la web usa los logos que vienen en el zip. Si se comparten, conviene que en Drive estén estos mismos archivos.
 - En la planilla:
   - link de la playlist de Umbrales cortado;
   - «Juan Pelis» (¿Juan Velis?);
