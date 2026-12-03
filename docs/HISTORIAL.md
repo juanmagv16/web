@@ -2,7 +2,7 @@
 
 Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el proyecto desde Claude Code sin perder nada. Complementa a `CLAUDE.md` (reglas y mapa del código): **leé los dos antes de empezar**.
 
-Última actualización: 2/12/2026.
+Última actualización: 2/12/2026 (noche).
 
 ---
 
@@ -35,7 +35,9 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 | 3/11 | **Panel de Redacción propio** en `/redaccion` (reemplaza a Decap). **Versión definitiva** con los pedidos 1, 2 y 3 de Nahuel (generales y header, Comunidad, Contenidos) más Noticias, Mi pase y Redacción. Se entregó como zip de 81 archivos. En la web de prueba: Redacción visible en el menú y arreglo de la publicación automática (se cortaba por una carpeta vieja de logos). | `docs/CAMBIOS-03-11.md`, `INSTRUCCIONES.md` |
 | 9/11 | `CLAUDE.md` con reglas y guía del proyecto. | `CLAUDE.md` |
 | 10/11 | Análisis de Cenital, Futurock, Indie Hoy, Tiempo Argentino, Club La Nación, elDiarioAR y Gelatina. **Mejoras en la web de prueba:** Home jerarquizada, Comunidad en grilla con filtro por rubro, preguntas frecuentes, tarjetas de programas, Contacto con tres caminos, «Sumá tu comercio», cartel con QR, atajo de Mi pase en el celular y resumen de verificaciones para comercios. **Todavía no se entregaron a la oficial.** | `docs/CAMBIOS-10-11.md` |
-| 2/12 | Se confirma que la oficial sigue igual que el 30/10 (nunca se subió lo del 3/11). **Entrega «Mi pase»**: versión definitiva del 3/11 + Mi pase (con atajo y resumen del comercio), Noticias oculta, Redacción sin botón, arreglo de logos. Rama `entrega-mi-pase` en la web de prueba. | `docs/CAMBIOS-02-12.md` |
+| 2/12 | **Entrega «Mi pase» a la oficial.** La oficial seguía igual que el 30/10 (nunca se subió lo del 3/11). Se armó la entrega: versión definitiva del 3/11 + Mi pase (atajo y resumen del comercio) + los 8 logos de programas (transparentes, en `assets/programas-propios/`, con prioridad sobre Drive) + arreglo de logos. Noticias y Tienda ocultas, Redacción sin botón. Juanma la subió arrastrando archivos sueltos (quedaron 85 en la raíz); se arregló con la **propuesta de cambio #3** desde la rama `arreglo-oficial` de la web de prueba, aprobada desde la cuenta de SUBE. La publicación automática de la oficial ya corre sola. | `docs/CAMBIOS-02-12.md` |
+| 2/12 | **Mi pase con datos reales.** La tabla `socios` de Supabase ya tiene personas cargadas; casi todas con «vigente hasta» de noviembre (hoy figuran vencidas) y nadie activó su cuenta todavía. Se armó la planilla del mes desde el archivo de finanzas (51 personas: 40 activas, 11 vencidas) para cargar en la administración. Documento **«Mapa de datos de SUBE»** (Claude Docs) con el gráfico de dónde sale cada dato. | sección 5 |
+| 2/12 | **Identidad gráfica.** Se revisó la carpeta de identidad del equipo en Drive (201 archivos) y se armó el sistema de diseño **«SUBE · Identidad gráfica»** (artifact de tipo Design System): paleta, Syne + Inter para piezas, Anton + Roboto para la web, 14 logos, boletos de Comunidad, referencias de movimiento y fichas animadas (boleto y tira, zócalo de suscripción, cartel de recorrido, franja de portada, botón). Ideas para 5 banners animados (sección 9). | sección 9 |
 | 17/11 | Pregunta: ¿replicar WordPress? Recomendación: **no migrar a WordPress** (costo de hosting, seguridad, rehacer todo). Conviene **ampliar el panel de Redacción a un panel de administración** (textos, imágenes, secciones del menú, usuarios con roles). Quedó esperando qué quiere poder editar el equipo primero. | sección 7 |
 
 ## 4. Decisiones tomadas (no volver a discutir sin motivo)
@@ -83,6 +85,13 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 - Cuadrados: 3 debajo de la franja; se ven hasta 357 px (compu) y 339 px (celular). Pedir 720 × 720 px.
 - Franja «Sponsors oficiales»: se arma con piezas: título 628 × 396 px y logos cuadrados con fondo transparente (se ven a 84 px; pedir 600 × 600 px).
 
+**Mi pase: cómo se decide quién está al día**
+- Al día = `estado` «activo» **y** «vigente hasta» igual o posterior a hoy (hora de Argentina). Sin fecha cuenta como al día.
+- La lista se actualiza cargando el Excel del mes en la administración (pestaña «Cargar Excel»). El archivo de finanzas trae dos hojas, PASAJEROS (número, nombre y apellido, vencimiento) y PASAJEROS_MAIL (número, nombre, mail), que se unen por el número de pasajerx. La hoja «Hoja 4» es una lista vieja: no se usa.
+- Plantilla: columnas Nombre, Apellido, Mail, Estado (Activo/Inactivo), Vigente hasta (dd/mm/aaaa).
+- La administración está en la página con nombre aleatorio que figura en `ACCESO_GESTION` (`build_site.py`). Entra quien tenga su mail en la tabla `equipo`; hoy, la cuenta de SUBE. **Nunca escribir la contraseña en documentos ni chats.**
+- Alta de comercios: pestaña «Comercios» con nombre y mail; el comercio activa su cuenta desde Mi pase → «Verificar membresías» → «Primera vez».
+
 **Supabase**
 - Proyecto `tbxiihqlumvmiirmlkty`. La clave pública está en `assets/mi-pase-config.js` y es pública a propósito.
 - SQL, en orden:
@@ -108,8 +117,13 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 ## 6. Pendientes
 
 **Para Juanma o Nahuel (fuera del código)**
-- [ ] Nahuel: subir la entrega del 2/12 (Mi pase) a la oficial, verificar `.github/workflows/publicar-sitio.yml` y que Actions tenga tilde verde.
-- [ ] Supabase para Mi pase en la oficial: Site URL del dominio, Excel de socios al día, alta de comercios.
+- [x] Entrega del 2/12 (Mi pase) subida a la oficial y arreglada con la propuesta de cambio #3.
+- [ ] Confirmar en subecanal.com.ar que se vean Mi pase, el clima y los logos (no se pudo ver desde Claude).
+- [ ] Supabase para Mi pase en la oficial: Site URL `https://subecanal.com.ar/mi-pase.html`, cargar la planilla de socios de diciembre, dar de alta a los comercios.
+- [ ] Cambiar la contraseña de la cuenta de administración (se escribió en un chat) y pasarla al equipo solo por privado.
+- [ ] Sumar los mails del equipo a la tabla `equipo` de Supabase, para que cada uno entre con su cuenta.
+- [ ] No aprobar las propuestas de cambio #1 y #2 de subecanal/web: traen la versión de prueba completa.
+- [ ] Borrar las ramas temporales `traer-logos` e `identidad-grafica` de la web de prueba (Branches → tachito).
 - [ ] Logos de programas en Drive como privados: pasarlos a «Cualquier persona con el vínculo: Lector». Afecta a Streaming Copa, Marcando la cancha, El amplificador, Estación Freak, ¿De qué viven?, Chicha y limonada y Umbrales.
 - [ ] En la planilla:
   - link de la playlist de Umbrales cortado;
@@ -149,8 +163,22 @@ Funciona igual que Redacción: el panel guarda en el repositorio mediante la fun
 
 ## 8. Lecciones aprendidas
 
+- **Subir arrastrando archivos sueltos los deja en la raíz** (pasó dos veces: en la prueba el 3/11 y en la oficial el 2/12). Hay que descomprimir y arrastrar las carpetas. Mejor todavía: pasar los cambios como propuesta de cambio (pull request) desde la web de prueba, como se hizo el 2/12.
+- **Drive no se puede leer desde Claude en la nube**, pero sí desde GitHub Actions: con un paso temporal en una rama se bajan carpetas públicas de Drive (logos, identidad). Instagram tampoco se puede leer desde la nube: pedir el texto o una captura.
+- **Un logo público en Drive pisa al propio** si no está en `assets/programas-propios/`.
+
 - **Carpeta `.github`:** al subir archivos arrastrando en GitHub, las carpetas que empiezan con punto suelen no subirse. Siempre verificar que esté `.github/workflows/publicar-sitio.yml`.
 - **Archivos sueltos:** si se arrastran archivos sueltos en vez de carpetas, quedan todos en la raíz. Pasó el 3/11 en la web de prueba.
 - **Uniones de versiones:** dejaron restos (`=======`, llaves sin cerrar) en `style.css` que anulaban todos los estilos nuevos. Después de unir, contar las llaves y buscar marcas de conflicto.
 - **Publicación congelada:** si la publicación automática falla, la web queda en la última versión buena sin avisar. Mirar Actions después de cada cambio.
 - **Qué no se puede verificar desde Claude en la nube:** Google Sheets, Drive, YouTube y la web publicada. Desde Claude Code en la computadora de Juanma sí se puede.
+
+## 9. Banners animados de la web (ideas del 2/12, para hacer en Claude Code)
+
+Base: el sistema de diseño «SUBE · Identidad gráfica» (boleto de Comunidad, zócalo, cartel de recorrido). Todos en HTML y CSS, con los datos de las planillas, sin movimiento si el celular pide «reducir movimiento», y exportables a MP4 para el vivo.
+
+1. **Tira de comercios.** Los boletos de los 17 comercios adheridos pasan en fila; cierra con el boleto «Subite a la comunidad» y el botón «Quiero ser pasajerx».
+2. **Beneficios de sumarte.** Cartel de recorrido con «paradas»: beneficios en comercios, sorteos todos los meses, Mi pase en el celular, sostener el canal. Cierra con los aportes ($5.000 o $7.500 por mes, o aporte único).
+3. **Casa Chicha.** Boleto propio que se troquela: 10% en birras y 10% en talleres (por cupo).
+4. **Programación.** Cartel «Próxima parada» que muestra el programa que sigue con su logo, día y hora, y recorre la semana.
+5. **Próximos eventos.** Boleto de entrada con fecha, lugar y llamado. Faltan los datos de los dos posteos de Instagram (no se pueden leer desde Claude).
