@@ -1,0 +1,102 @@
+name: Revisar identidad gráfica de Drive (temporal)
+on:
+  push:
+    branches: [identidad-grafica]
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: identidad-grafica
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow pymupdf psd-tools fonttools
+      - name: Bajar la carpeta y armar vistas previas
+        run: |
+          python3 - <<'PY'
+          import re, os, html, json, io, subprocess, urllib.request
+          RAIZ = "1-G6lRR842n9hcluEOkk9_2BNIXKt3Msc"
+          SAL = "identidad"; os.makedirs(SAL + "/previas", exist_ok=True); os.makedirs(SAL + "/fuentes", exist_ok=True)
+          os.makedirs("/tmp/orig", exist_ok=True)
+          def get(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  return r.read(), r.headers.get("Content-Type", "")
+          inventario = []
+          def recorrer(fid, ruta, prof=0):
+              if prof > 4: return
+              pag = get("https://drive.google.com/embeddedfolderview?id=" + fid)[0].decode("utf-8", "replace")
+              for href, nombre in re.findall(r'<a href="([^"]+)"[^>]*>.*?class="flip-entry-title">(.*?)<', pag, re.S):
+                  nombre = html.unescape(nombre).strip()
+                  m = re.search(r'/folders/([\w-]+)', href)
+                  if m:
+                      recorrer(m.group(1), ruta + [nombre], prof + 1); continue
+                  m = re.search(r'/file/d/([\w-]+)', href)
+                  if m: inventario.append({"id": m.group(1), "nombre": nombre, "carpeta": "/".join(ruta)})
+          recorrer(RAIZ, [])
+          print("archivos:", len(inventario))
+          n = 0
+          for it in inventario:
+              n += 1
+              base = "%03d" % n
+              datos = None
+              for u in ("https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % it["id"],
+                        "https://drive.google.com/uc?export=download&id=%s" % it["id"]):
+                  try:
+                      d, t = get(u)
+                      if "text/html" not in t: datos = d; it["tipo"] = t; break
+                  except Exception as e: it["error"] = str(e)
+              if datos is None: it["estado"] = "no se pudo bajar"; continue
+              it["bytes"] = len(datos)
+              ext = os.path.splitext(it["nombre"])[1].lower()
+              orig = "/tmp/orig/" + base + ext
+              open(orig, "wb").write(datos)
+              prev = SAL + "/previas/" + base + ".jpg"
+              try:
+                  if ext in (".otf", ".ttf", ".woff", ".woff2"):
+                      open(SAL + "/fuentes/" + it["nombre"].replace("/", "-"), "wb").write(datos)
+                      from fontTools.ttLib import TTFont
+                      f = TTFont(io.BytesIO(datos)); it["fuente"] = {r.nameID: str(r) for r in f["name"].names if r.nameID in (1, 2, 4) and r.platformID == 3}
+                      continue
+                  from PIL import Image
+                  im = None
+                  if ext in (".pdf", ".ai", ".eps"):
+                      import fitz
+                      doc = fitz.open(orig); it["paginas"] = doc.page_count
+                      for i in range(min(doc.page_count, 6)):
+                          pix = doc[i].get_pixmap(dpi=60)
+                          Image.frombytes("RGB", (pix.width, pix.height), pix.samples).save(SAL + "/previas/%s-p%d.jpg" % (base, i + 1), quality=70)
+                      continue
+                  if ext == ".psd":
+                      from psd_tools import PSDImage
+                      im = PSDImage.open(orig).composite()
+                  elif ext in (".mp4", ".mov", ".webm", ".gif", ".m4v"):
+                      dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=width,height", "-of", "json", orig], capture_output=True, text=True).stdout
+                      it["video"] = json.loads(dur) if dur else {}
+                      subprocess.run(["ffmpeg", "-v", "error", "-i", orig, "-vf", "fps=1/2,scale=320:-1,tile=4x3", "-frames:v", "1", prev, "-y"])
+                      continue
+                  elif ext == ".svg":
+                      open(SAL + "/previas/" + base + ".svg", "wb").write(datos); continue
+                  else:
+                      im = Image.open(orig)
+                  it["tamano"] = im.size
+                  im = im.convert("RGBA"); fondo = Image.new("RGBA", im.size, (128, 128, 128, 255)); fondo.alpha_composite(im)
+                  fondo = fondo.convert("RGB"); fondo.thumbnail((900, 900)); fondo.save(prev, quality=72)
+                  pal = im.convert("RGB").resize((120, 120)).quantize(8).getpalette()[:24]
+                  it["colores"] = ["#%02x%02x%02x" % tuple(pal[i:i + 3]) for i in range(0, 24, 3)]
+              except Exception as e:
+                  it["error_previa"] = str(e)
+          for it in inventario: it.pop("id", None)
+          json.dump(inventario, open(SAL + "/inventario.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - name: Guardar en la rama
+        run: |
+          git config user.name "Identidad (automático)"
+          git config user.email "actions@users.noreply.github.com"
+          git add identidad
+          git commit -m "Inventario y vistas previas de la identidad gráfica" || echo "nada"
+          git push
