@@ -1,0 +1,3391 @@
+[
+ {
+  "nombre": "Inter_18pt-Black.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344820,
+  "fuente": {
+   "1": "Inter 18pt Black",
+   "2": "Regular",
+   "4": "Inter 18pt Black"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-BlackItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348712,
+  "fuente": {
+   "1": "Inter 18pt Black",
+   "2": "Italic",
+   "4": "Inter 18pt Black Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Bold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344152,
+  "fuente": {
+   "1": "Inter 18pt",
+   "2": "Bold",
+   "4": "Inter 18pt Bold"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-BoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348184,
+  "fuente": {
+   "1": "Inter 18pt",
+   "2": "Bold Italic",
+   "4": "Inter 18pt Bold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-ExtraBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 345008,
+  "fuente": {
+   "1": "Inter 18pt ExtraBold",
+   "2": "Regular",
+   "4": "Inter 18pt ExtraBold"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-ExtraBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 349064,
+  "fuente": {
+   "1": "Inter 18pt ExtraBold",
+   "2": "Italic",
+   "4": "Inter 18pt ExtraBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-ExtraLight.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343532,
+  "fuente": {
+   "1": "Inter 18pt ExtraLight",
+   "2": "Regular",
+   "4": "Inter 18pt ExtraLight"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-ExtraLightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347452,
+  "fuente": {
+   "1": "Inter 18pt ExtraLight",
+   "2": "Italic",
+   "4": "Inter 18pt ExtraLight Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Italic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346480,
+  "fuente": {
+   "1": "Inter 18pt",
+   "2": "Italic",
+   "4": "Inter 18pt Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Light.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343704,
+  "fuente": {
+   "1": "Inter 18pt Light",
+   "2": "Regular",
+   "4": "Inter 18pt Light"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-LightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347316,
+  "fuente": {
+   "1": "Inter 18pt Light",
+   "2": "Italic",
+   "4": "Inter 18pt Light Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Medium.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343200,
+  "fuente": {
+   "1": "Inter 18pt Medium",
+   "2": "Regular",
+   "4": "Inter 18pt Medium"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-MediumItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346884,
+  "fuente": {
+   "1": "Inter 18pt Medium",
+   "2": "Italic",
+   "4": "Inter 18pt Medium Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Regular.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342680,
+  "fuente": {
+   "1": "Inter 18pt",
+   "2": "Regular",
+   "4": "Inter 18pt Regular"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-SemiBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343828,
+  "fuente": {
+   "1": "Inter 18pt SemiBold",
+   "2": "Regular",
+   "4": "Inter 18pt SemiBold"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-SemiBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347760,
+  "fuente": {
+   "1": "Inter 18pt SemiBold",
+   "2": "Italic",
+   "4": "Inter 18pt SemiBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-Thin.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343088,
+  "fuente": {
+   "1": "Inter 18pt Thin",
+   "2": "Regular",
+   "4": "Inter 18pt Thin"
+  }
+ },
+ {
+  "nombre": "Inter_18pt-ThinItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346916,
+  "fuente": {
+   "1": "Inter 18pt Thin",
+   "2": "Italic",
+   "4": "Inter 18pt Thin Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Black.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344764,
+  "fuente": {
+   "1": "Inter 24pt Black",
+   "2": "Regular",
+   "4": "Inter 24pt Black"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-BlackItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348612,
+  "fuente": {
+   "1": "Inter 24pt Black",
+   "2": "Italic",
+   "4": "Inter 24pt Black Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Bold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344032,
+  "fuente": {
+   "1": "Inter 24pt",
+   "2": "Bold",
+   "4": "Inter 24pt Bold"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-BoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347948,
+  "fuente": {
+   "1": "Inter 24pt",
+   "2": "Bold Italic",
+   "4": "Inter 24pt Bold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-ExtraBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344800,
+  "fuente": {
+   "1": "Inter 24pt ExtraBold",
+   "2": "Regular",
+   "4": "Inter 24pt ExtraBold"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-ExtraBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348896,
+  "fuente": {
+   "1": "Inter 24pt ExtraBold",
+   "2": "Italic",
+   "4": "Inter 24pt ExtraBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-ExtraLight.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343516,
+  "fuente": {
+   "1": "Inter 24pt ExtraLight",
+   "2": "Regular",
+   "4": "Inter 24pt ExtraLight"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-ExtraLightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347352,
+  "fuente": {
+   "1": "Inter 24pt ExtraLight",
+   "2": "Italic",
+   "4": "Inter 24pt ExtraLight Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Italic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346580,
+  "fuente": {
+   "1": "Inter 24pt",
+   "2": "Italic",
+   "4": "Inter 24pt Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Light.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343440,
+  "fuente": {
+   "1": "Inter 24pt Light",
+   "2": "Regular",
+   "4": "Inter 24pt Light"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-LightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347300,
+  "fuente": {
+   "1": "Inter 24pt Light",
+   "2": "Italic",
+   "4": "Inter 24pt Light Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Medium.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342936,
+  "fuente": {
+   "1": "Inter 24pt Medium",
+   "2": "Regular",
+   "4": "Inter 24pt Medium"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-MediumItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347000,
+  "fuente": {
+   "1": "Inter 24pt Medium",
+   "2": "Italic",
+   "4": "Inter 24pt Medium Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Regular.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342732,
+  "fuente": {
+   "1": "Inter 24pt",
+   "2": "Regular",
+   "4": "Inter 24pt Regular"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-SemiBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343640,
+  "fuente": {
+   "1": "Inter 24pt SemiBold",
+   "2": "Regular",
+   "4": "Inter 24pt SemiBold"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-SemiBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347616,
+  "fuente": {
+   "1": "Inter 24pt SemiBold",
+   "2": "Italic",
+   "4": "Inter 24pt SemiBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-Thin.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342944,
+  "fuente": {
+   "1": "Inter 24pt Thin",
+   "2": "Regular",
+   "4": "Inter 24pt Thin"
+  }
+ },
+ {
+  "nombre": "Inter_24pt-ThinItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346976,
+  "fuente": {
+   "1": "Inter 24pt Thin",
+   "2": "Italic",
+   "4": "Inter 24pt Thin Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Black.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344676,
+  "fuente": {
+   "1": "Inter 28pt Black",
+   "2": "Regular",
+   "4": "Inter 28pt Black"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-BlackItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348608,
+  "fuente": {
+   "1": "Inter 28pt Black",
+   "2": "Italic",
+   "4": "Inter 28pt Black Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Bold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343972,
+  "fuente": {
+   "1": "Inter 28pt",
+   "2": "Bold",
+   "4": "Inter 28pt Bold"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-BoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348088,
+  "fuente": {
+   "1": "Inter 28pt",
+   "2": "Bold Italic",
+   "4": "Inter 28pt Bold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-ExtraBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 344692,
+  "fuente": {
+   "1": "Inter 28pt ExtraBold",
+   "2": "Regular",
+   "4": "Inter 28pt ExtraBold"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-ExtraBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 348944,
+  "fuente": {
+   "1": "Inter 28pt ExtraBold",
+   "2": "Italic",
+   "4": "Inter 28pt ExtraBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-ExtraLight.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343184,
+  "fuente": {
+   "1": "Inter 28pt ExtraLight",
+   "2": "Regular",
+   "4": "Inter 28pt ExtraLight"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-ExtraLightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347268,
+  "fuente": {
+   "1": "Inter 28pt ExtraLight",
+   "2": "Italic",
+   "4": "Inter 28pt ExtraLight Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Italic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346528,
+  "fuente": {
+   "1": "Inter 28pt",
+   "2": "Italic",
+   "4": "Inter 28pt Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Light.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343092,
+  "fuente": {
+   "1": "Inter 28pt Light",
+   "2": "Regular",
+   "4": "Inter 28pt Light"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-LightItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347092,
+  "fuente": {
+   "1": "Inter 28pt Light",
+   "2": "Italic",
+   "4": "Inter 28pt Light Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Medium.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342808,
+  "fuente": {
+   "1": "Inter 28pt Medium",
+   "2": "Regular",
+   "4": "Inter 28pt Medium"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-MediumItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346900,
+  "fuente": {
+   "1": "Inter 28pt Medium",
+   "2": "Italic",
+   "4": "Inter 28pt Medium Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Regular.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342484,
+  "fuente": {
+   "1": "Inter 28pt",
+   "2": "Regular",
+   "4": "Inter 28pt Regular"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-SemiBold.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 343244,
+  "fuente": {
+   "1": "Inter 28pt SemiBold",
+   "2": "Regular",
+   "4": "Inter 28pt SemiBold"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-SemiBoldItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 347380,
+  "fuente": {
+   "1": "Inter 28pt SemiBold",
+   "2": "Italic",
+   "4": "Inter 28pt SemiBold Italic"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-Thin.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 342904,
+  "fuente": {
+   "1": "Inter 28pt Thin",
+   "2": "Regular",
+   "4": "Inter 28pt Thin"
+  }
+ },
+ {
+  "nombre": "Inter_28pt-ThinItalic.ttf",
+  "carpeta": "CONT. Fonts/INTER - BAJADAS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 346980,
+  "fuente": {
+   "1": "Inter 28pt Thin",
+   "2": "Italic",
+   "4": "Inter 28pt Thin Italic"
+  }
+ },
+ {
+  "nombre": "desktop.ini",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 57,
+  "error_previa": "cannot identify image file '/tmp/orig/055.ini'"
+ },
+ {
+  "nombre": "Syne-Bold.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 69172,
+  "fuente": {
+   "1": "Syne",
+   "2": "Bold",
+   "4": "Syne Bold"
+  }
+ },
+ {
+  "nombre": "Syne-ExtraBold.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 69252,
+  "fuente": {
+   "1": "Syne ExtraBold",
+   "2": "Regular",
+   "4": "Syne ExtraBold"
+  }
+ },
+ {
+  "nombre": "Syne-Medium.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 69024,
+  "fuente": {
+   "1": "Syne Medium",
+   "2": "Regular",
+   "4": "Syne Medium"
+  }
+ },
+ {
+  "nombre": "Syne-Regular.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 68720,
+  "fuente": {
+   "1": "Syne",
+   "2": "Regular",
+   "4": "Syne Regular"
+  }
+ },
+ {
+  "nombre": "Syne-SemiBold.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 69160,
+  "fuente": {
+   "1": "Syne SemiBold",
+   "2": "Regular",
+   "4": "Syne SemiBold"
+  }
+ },
+ {
+  "nombre": "Syne-VariableFont_wght.ttf",
+  "carpeta": "CONT. Fonts/SYNE- TITULOS - FONT",
+  "tipo": "application/octet-stream",
+  "bytes": 145260,
+  "fuente": {
+   "1": "Syne",
+   "2": "Regular",
+   "4": "Syne Regular"
+  }
+ },
+ {
+  "nombre": "Logotipo - blanco - negro.png",
+  "carpeta": "CONT. Logos programas PNG/El amplificador",
+  "tipo": "image/png",
+  "bytes": 47738,
+  "tamano": [
+   1080,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#efefef",
+   "#cecece",
+   "#aaaaaa",
+   "#868686",
+   "#5d5d5d",
+   "#272727",
+   "#020202"
+  ]
+ },
+ {
+  "nombre": "Logotipo - naranja - blanco.png",
+  "carpeta": "CONT. Logos programas PNG/El amplificador",
+  "tipo": "image/png",
+  "bytes": 49253,
+  "tamano": [
+   1080,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#ffeae5",
+   "#ffc3b6",
+   "#fe9a84",
+   "#fe7151",
+   "#fe613e",
+   "#fe5c38"
+  ]
+ },
+ {
+  "nombre": "Logotipo - naranja - negro.png",
+  "carpeta": "CONT. Logos programas PNG/El amplificador",
+  "tipo": "image/png",
+  "bytes": 51555,
+  "tamano": [
+   1080,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#ff9077",
+   "#fe613e",
+   "#f65b39",
+   "#be492e",
+   "#7f311f",
+   "#2e120b",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "Logo.png",
+  "carpeta": "CONT. Logos programas PNG/Estación Freak",
+  "tipo": "image/png",
+  "bytes": 2013689,
+  "tamano": [
+   2950,
+   1440
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#fafffd",
+   "#f9fbfb",
+   "#f4f4f6",
+   "#ced6d7",
+   "#9599a6",
+   "#60527c"
+  ]
+ },
+ {
+  "nombre": "logo-_CHICHA Y LIMONADA.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 95890,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#fdffff",
+   "#fffff9",
+   "#f8d7a7",
+   "#f7947c",
+   "#fd7492",
+   "#fa537a",
+   "#e72e59"
+  ]
+ },
+ {
+  "nombre": "logo-_DQV.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 56157,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#fdffff",
+   "#eab4b4",
+   "#eb3e3f",
+   "#dc1617",
+   "#f10404",
+   "#ea0203",
+   "#cf0303"
+  ]
+ },
+ {
+  "nombre": "logo-_EL AMPLIFICADOR.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 25988,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffd",
+   "#ffcfc5",
+   "#ff6149",
+   "#ff3e28",
+   "#ff3d26",
+   "#ff3e22",
+   "#ff3820"
+  ]
+ },
+ {
+  "nombre": "logo-_ESTACION FREAK.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 130592,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffd",
+   "#acff8f",
+   "#b3d8d5",
+   "#8c91c0",
+   "#7d6998",
+   "#55506d",
+   "#40425a"
+  ]
+ },
+ {
+  "nombre": "logo-_FIN.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 51283,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#feffff",
+   "#d6d6b0",
+   "#caa9a2",
+   "#c29593",
+   "#49433f",
+   "#222121",
+   "#0d0d0d"
+  ]
+ },
+ {
+  "nombre": "logo-_MARCANDO LA CANCHA.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 51342,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffd",
+   "#f6f3eb",
+   "#c5e0cb",
+   "#3dd48c",
+   "#2fcc82",
+   "#325443",
+   "#0d1b14"
+  ]
+ },
+ {
+  "nombre": "logo-_STREAMING COPA.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 105090,
+  "tamano": [
+   375,
+   375
+  ],
+  "colores": [
+   "#ffffff",
+   "#feffff",
+   "#c4d0cd",
+   "#829390",
+   "#395a68",
+   "#b31c39",
+   "#292b3e",
+   "#07293f"
+  ]
+ },
+ {
+  "nombre": "logo-_UMBRALES.png",
+  "carpeta": "CONT. Logos programas PNG/Logos para web",
+  "tipo": "image/png",
+  "bytes": 6375,
+  "tamano": [
+   375,
+   375
+  ],
+  "error_previa": "not enough arguments for format string"
+ },
+ {
+  "nombre": "logo completo .png",
+  "carpeta": "CONT. Logos programas PNG/Streaming copa",
+  "tipo": "image/png",
+  "bytes": 565918,
+  "tamano": [
+   1080,
+   1089
+  ],
+  "colores": [
+   "#8d9896",
+   "#3a4a5a",
+   "#98213a",
+   "#2a2f3f",
+   "#141f2f",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "pelota sin fondo.png",
+  "carpeta": "CONT. Logos programas PNG/Streaming copa",
+  "tipo": "image/png",
+  "bytes": 513372,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#fefffe",
+   "#f3f4f4",
+   "#8c8f92",
+   "#556069",
+   "#021c2f",
+   "#001629"
+  ]
+ },
+ {
+  "nombre": "sin fondo logo.png",
+  "carpeta": "CONT. Logos programas PNG/Streaming copa",
+  "tipo": "image/png",
+  "bytes": 4171665,
+  "tamano": [
+   2048,
+   2048
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#b3b6b2",
+   "#858c8e",
+   "#7c7f7f",
+   "#5d666d",
+   "#3b3948",
+   "#0f2438"
+  ]
+ },
+ {
+  "nombre": "superstar_m54.zip",
+  "carpeta": "CONT. Logos programas PNG/Streaming copa",
+  "tipo": "application/octet-stream",
+  "bytes": 52565,
+  "error_previa": "cannot identify image file '/tmp/orig/077.zip'"
+ },
+ {
+  "nombre": "caños, errados y goles.mp4",
+  "carpeta": "CONT. Redes/clips",
+  "tipo": "video/mp4",
+  "bytes": 56715756,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 720,
+     "height": 1280
+    },
+    {}
+   ],
+   "format": {
+    "duration": "84.250000"
+   }
+  }
+ },
+ {
+  "nombre": "mosca SUBE",
+  "carpeta": "CONT. Redes/clips",
+  "tipo": "video/mp4",
+  "bytes": 407815,
+  "error_previa": "cannot identify image file '/tmp/orig/079'"
+ },
+ {
+  "nombre": "IMG_0681.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1749902,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e8aa6f",
+   "#b5a892",
+   "#a66235",
+   "#634e33",
+   "#603a27",
+   "#3c3427",
+   "#1b2b24",
+   "#0c211c"
+  ]
+ },
+ {
+  "nombre": "IMG_0682.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1573437,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#d7c2aa",
+   "#bfa98b",
+   "#be8e63",
+   "#6e7363",
+   "#4b3f33",
+   "#253331",
+   "#14282b",
+   "#0d2222"
+  ]
+ },
+ {
+  "nombre": "IMG_0683.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1850612,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#f2c087",
+   "#ccc097",
+   "#bf7536",
+   "#735f32",
+   "#603e28",
+   "#383224",
+   "#1a2a23",
+   "#071d1b"
+  ]
+ },
+ {
+  "nombre": "IMG_0684.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1646198,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e9dfc6",
+   "#e1cca6",
+   "#eeb439",
+   "#cab68f",
+   "#bd7731",
+   "#6b5837",
+   "#6f231b",
+   "#34251d"
+  ]
+ },
+ {
+  "nombre": "IMG_0685.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1809019,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e7b285",
+   "#cb8457",
+   "#8c5030",
+   "#4a4027",
+   "#4e2e20",
+   "#2d2e22",
+   "#16251e",
+   "#061e1a"
+  ]
+ },
+ {
+  "nombre": "IMG_0686.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1638397,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#c5b174",
+   "#4e4730",
+   "#212a23",
+   "#132823",
+   "#13241f",
+   "#0d221f",
+   "#08211e",
+   "#051d1a"
+  ]
+ },
+ {
+  "nombre": "IMG_0687.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1514415,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#faf1e6",
+   "#f4e3ca",
+   "#dabc7c",
+   "#a3794d",
+   "#723f2f",
+   "#3a342d",
+   "#192723",
+   "#061d1a"
+  ]
+ },
+ {
+  "nombre": "IMG_0688.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1705312,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#f8ddb6",
+   "#dbd4bf",
+   "#da9a51",
+   "#8f8556",
+   "#845034",
+   "#444331",
+   "#253730",
+   "#13241f"
+  ]
+ },
+ {
+  "nombre": "IMG_0689.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1471575,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#f1dbc2",
+   "#e1d4b5",
+   "#e6b98f",
+   "#b38e5d",
+   "#754b33",
+   "#35352b",
+   "#132826",
+   "#071e1b"
+  ]
+ },
+ {
+  "nombre": "IMG_0690.JPG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día 2",
+  "tipo": "image/jpeg",
+  "bytes": 1610906,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#fbe0ba",
+   "#dacbad",
+   "#d38935",
+   "#766a46",
+   "#723426",
+   "#2b3125",
+   "#132c22",
+   "#071d1a"
+  ]
+ },
+ {
+  "nombre": "1.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 533174,
+  "tamano": [
+   1064,
+   1330
+  ],
+  "colores": [
+   "#d3d0bc",
+   "#c3b38c",
+   "#b17c48",
+   "#826d44",
+   "#774e33",
+   "#453e30",
+   "#1b2a27",
+   "#0b1e1d"
+  ]
+ },
+ {
+  "nombre": "10.PNG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 507297,
+  "tamano": [
+   1074,
+   1343
+  ],
+  "colores": [
+   "#cec7ab",
+   "#c2a678",
+   "#af7b48",
+   "#716140",
+   "#5a432e",
+   "#323329",
+   "#162522",
+   "#081b19"
+  ]
+ },
+ {
+  "nombre": "2.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 613720,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#d9dad3",
+   "#ccc8be",
+   "#caaf7d",
+   "#a59f67",
+   "#a26838",
+   "#5a563b",
+   "#413130",
+   "#152724"
+  ]
+ },
+ {
+  "nombre": "3.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 495534,
+  "tamano": [
+   936,
+   1170
+  ],
+  "colores": [
+   "#d6e2b1",
+   "#b2ab6c",
+   "#a98458",
+   "#7e704b",
+   "#564e37",
+   "#1b302c",
+   "#112526",
+   "#0d2021"
+  ]
+ },
+ {
+  "nombre": "4.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 553503,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e7d8c0",
+   "#c1cbb9",
+   "#c29768",
+   "#818161",
+   "#735743",
+   "#42433a",
+   "#1d2e33",
+   "#0c1e22"
+  ]
+ },
+ {
+  "nombre": "5.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 495196,
+  "tamano": [
+   1068,
+   1335
+  ],
+  "colores": [
+   "#dce3d9",
+   "#d7d6cb",
+   "#cdb480",
+   "#a39074",
+   "#8d6649",
+   "#6b463c",
+   "#1c2f55",
+   "#0d202c"
+  ]
+ },
+ {
+  "nombre": "6.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 577998,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e2e3d7",
+   "#c1a97f",
+   "#996f49",
+   "#5d5643",
+   "#4e3a3e",
+   "#313128",
+   "#1c2723",
+   "#0b1d1b"
+  ]
+ },
+ {
+  "nombre": "7.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 458244,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e7e0d7",
+   "#bccfbf",
+   "#ba9367",
+   "#5e6849",
+   "#413f33",
+   "#25302a",
+   "#0f221f",
+   "#081b1a"
+  ]
+ },
+ {
+  "nombre": "8.PNG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 545262,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#d1bf96",
+   "#a98b55",
+   "#8a5c36",
+   "#4e482e",
+   "#443226",
+   "#272922",
+   "#14211d",
+   "#0a1b19"
+  ]
+ },
+ {
+  "nombre": "9.PNG",
+  "carpeta": "CONT. Redes/Fotos en estudio/Carrusel día1",
+  "tipo": "image/jpeg",
+  "bytes": 463146,
+  "tamano": [
+   1074,
+   1343
+  ],
+  "colores": [
+   "#cbb79c",
+   "#a98658",
+   "#7c5135",
+   "#3c392f",
+   "#282b26",
+   "#142321",
+   "#0c201f",
+   "#091c1b"
+  ]
+ },
+ {
+  "nombre": "1.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2746851,
+  "tamano": [
+   1073,
+   1341
+  ],
+  "colores": [
+   "#dbc390",
+   "#bb935e",
+   "#b8712e",
+   "#6d6744",
+   "#7c4d23",
+   "#6f3718",
+   "#44351c",
+   "#211b10"
+  ]
+ },
+ {
+  "nombre": "10.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2409728,
+  "tamano": [
+   1074,
+   1343
+  ],
+  "colores": [
+   "#e6eae1",
+   "#e5d9be",
+   "#f1b75b",
+   "#b6ab75",
+   "#9c6647",
+   "#555c55",
+   "#3e2c23",
+   "#111516"
+  ]
+ },
+ {
+  "nombre": "11.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2823348,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e5dcc6",
+   "#e8c898",
+   "#eeaa35",
+   "#c69c5d",
+   "#ac6933",
+   "#89412c",
+   "#473929",
+   "#241d15"
+  ]
+ },
+ {
+  "nombre": "12.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2726282,
+  "tamano": [
+   1072,
+   1340
+  ],
+  "colores": [
+   "#e6bc5d",
+   "#b78335",
+   "#6d492a",
+   "#3f3c29",
+   "#3b2d22",
+   "#292720",
+   "#1e231d",
+   "#151816"
+  ]
+ },
+ {
+  "nombre": "13.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2915044,
+  "tamano": [
+   1074,
+   1342
+  ],
+  "colores": [
+   "#e8c89c",
+   "#dcaf54",
+   "#d77727",
+   "#806334",
+   "#80331b",
+   "#402f20",
+   "#292821",
+   "#1e1a13"
+  ]
+ },
+ {
+  "nombre": "14.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2667762,
+  "tamano": [
+   1069,
+   1336
+  ],
+  "colores": [
+   "#d2bb83",
+   "#a68d55",
+   "#b07137",
+   "#786939",
+   "#784727",
+   "#493220",
+   "#26281d",
+   "#141410"
+  ]
+ },
+ {
+  "nombre": "15.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2982282,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#daaf7a",
+   "#d69630",
+   "#d56817",
+   "#86572c",
+   "#902717",
+   "#58291e",
+   "#212d1b",
+   "#1a1f14"
+  ]
+ },
+ {
+  "nombre": "16.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2541032,
+  "tamano": [
+   1075,
+   1344
+  ],
+  "colores": [
+   "#f9cd9d",
+   "#f9ca91",
+   "#e1af6e",
+   "#a5773c",
+   "#834628",
+   "#453420",
+   "#25291d",
+   "#171d13"
+  ]
+ },
+ {
+  "nombre": "17.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2744439,
+  "tamano": [
+   1070,
+   1338
+  ],
+  "colores": [
+   "#f5ba5d",
+   "#da8934",
+   "#af4f19",
+   "#60432a",
+   "#4a2717",
+   "#1e2114",
+   "#111e12",
+   "#0c180f"
+  ]
+ },
+ {
+  "nombre": "18.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2408856,
+  "tamano": [
+   1072,
+   1340
+  ],
+  "colores": [
+   "#dabdc5",
+   "#b3aeca",
+   "#be7c5d",
+   "#81716b",
+   "#6f4b47",
+   "#6f2e26",
+   "#36363a",
+   "#131c15"
+  ]
+ },
+ {
+  "nombre": "19.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2346394,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e5d5eb",
+   "#dfc7db",
+   "#d39a86",
+   "#80707b",
+   "#74362e",
+   "#302b27",
+   "#182019",
+   "#0b1910"
+  ]
+ },
+ {
+  "nombre": "2.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2848308,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#e5d7bb",
+   "#dfbb8e",
+   "#d4893a",
+   "#9c7744",
+   "#935122",
+   "#7d3119",
+   "#3b392b",
+   "#261c15"
+  ]
+ },
+ {
+  "nombre": "3.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2712985,
+  "tamano": [
+   1069,
+   1336
+  ],
+  "colores": [
+   "#e7dac2",
+   "#d0c289",
+   "#dba36a",
+   "#a49f69",
+   "#c16f2b",
+   "#5c6645",
+   "#76381e",
+   "#2c312d"
+  ]
+ },
+ {
+  "nombre": "4.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2757259,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#bfb36c",
+   "#9e8347",
+   "#a15721",
+   "#514a2b",
+   "#4b301b",
+   "#2d281a",
+   "#1b2014",
+   "#12140f"
+  ]
+ },
+ {
+  "nombre": "5.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2210552,
+  "tamano": [
+   1073,
+   1341
+  ],
+  "colores": [
+   "#f4f6f7",
+   "#e4ccc1",
+   "#da9572",
+   "#846b68",
+   "#633d36",
+   "#222424",
+   "#181d1f",
+   "#131517"
+  ]
+ },
+ {
+  "nombre": "6.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2765037,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#edd2a6",
+   "#bb7e55",
+   "#a35536",
+   "#4d4335",
+   "#402b23",
+   "#27261e",
+   "#1d211b",
+   "#151514"
+  ]
+ },
+ {
+  "nombre": "7.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2617865,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#dca42d",
+   "#b85f15",
+   "#923e10",
+   "#513215",
+   "#581f0d",
+   "#1e1f11",
+   "#0e1a0f",
+   "#05140b"
+  ]
+ },
+ {
+  "nombre": "8.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2578155,
+  "tamano": [
+   1080,
+   1350
+  ],
+  "colores": [
+   "#fcd28b",
+   "#e4c093",
+   "#e4a82a",
+   "#d2af7f",
+   "#d07117",
+   "#91633b",
+   "#7b341e",
+   "#141c12"
+  ]
+ },
+ {
+  "nombre": "9.png",
+  "carpeta": "CONT. Redes/Fotos en estudio/carrusel semana 3",
+  "tipo": "image/png",
+  "bytes": 2623324,
+  "tamano": [
+   1059,
+   1323
+  ],
+  "colores": [
+   "#eac98e",
+   "#edb21e",
+   "#ea960f",
+   "#b37d36",
+   "#98452a",
+   "#63392d",
+   "#252419",
+   "#151c12"
+  ]
+ },
+ {
+  "nombre": "Mosca SUBE.mp4",
+  "carpeta": "CONT. Redes",
+  "tipo": "video/mp4",
+  "bytes": 407815,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    },
+    {}
+   ],
+   "format": {
+    "duration": "3.737067"
+   }
+  }
+ },
+ {
+  "nombre": "1.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2457300,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#c5d269",
+   "#9fb406",
+   "#8e9f13",
+   "#3e402e",
+   "#232221",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "10.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2183399,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#f0f1d7",
+   "#a3b60a",
+   "#909925",
+   "#373131",
+   "#36242e",
+   "#1c1b19",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "11.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2355149,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#9eae24",
+   "#9c4618",
+   "#452b22",
+   "#252421",
+   "#1f1916",
+   "#000104",
+   "#000004",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "12.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2043842,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#f3d3f5",
+   "#a9b91b",
+   "#8e9a25",
+   "#312f2d",
+   "#22211f",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "13.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2351839,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#fefefb",
+   "#adba45",
+   "#717920",
+   "#2b2926",
+   "#1e1d1b",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "14.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2073388,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#bbcb4c",
+   "#96a912",
+   "#434547",
+   "#282729",
+   "#09187a",
+   "#060600",
+   "#010000",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "15.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2410051,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#eadebb",
+   "#99a515",
+   "#8a5c31",
+   "#392925",
+   "#1e1d1b",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "16.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2389592,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#ccd681",
+   "#9eb205",
+   "#7c8c16",
+   "#302e2a",
+   "#232221",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "2.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 3042012,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#a6b631",
+   "#9c893b",
+   "#4a4333",
+   "#262422",
+   "#1e1b18",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "3.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 3243718,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#c0c85f",
+   "#a1af2b",
+   "#bd9259",
+   "#85885d",
+   "#73665c",
+   "#4d4944",
+   "#2e2d2a",
+   "#201e1c"
+  ]
+ },
+ {
+  "nombre": "4.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2543019,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#a6b531",
+   "#cd953b",
+   "#6a5135",
+   "#282724",
+   "#1d1b19",
+   "#000002",
+   "#010000",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "5.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2017906,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#afc12d",
+   "#8fa01a",
+   "#475b45",
+   "#353530",
+   "#232220",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "6.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2979309,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#a4b42a",
+   "#8c8c15",
+   "#423a2b",
+   "#262422",
+   "#1c1b19",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "7.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2617961,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#b8c236",
+   "#a8ae20",
+   "#979241",
+   "#383631",
+   "#232220",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "8.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2090676,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#b4c73e",
+   "#4db590",
+   "#86a426",
+   "#393933",
+   "#232220",
+   "#010001",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "9.png",
+  "carpeta": "CONT. VIVO YOUTUBE/Comunidad Septiembre",
+  "tipo": "image/png",
+  "bytes": 2389625,
+  "tamano": [
+   1080,
+   1920
+  ],
+  "colores": [
+   "#afb63d",
+   "#ce9450",
+   "#78664a",
+   "#2a2825",
+   "#1e1d1b",
+   "#010000",
+   "#000001",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "chicha.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 80832876,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540
+    },
+    {}
+   ],
+   "format": {
+    "duration": "14.566667"
+   }
+  }
+ },
+ {
+  "nombre": "de que viven logo.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 88403063,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    },
+    {}
+   ],
+   "format": {
+    "duration": "7.600000"
+   }
+  }
+ },
+ {
+  "nombre": "logo El ampli.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 151507977,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1080
+    },
+    {}
+   ],
+   "format": {
+    "duration": "19.333333"
+   }
+  }
+ },
+ {
+  "nombre": "logo FIN.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 40720726,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1070,
+     "height": 579
+    },
+    {}
+   ],
+   "format": {
+    "duration": "12.633333"
+   }
+  }
+ },
+ {
+  "nombre": "logo freak.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 49366449,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 512,
+     "height": 512
+    },
+    {}
+   ],
+   "format": {
+    "duration": "10.266667"
+   }
+  }
+ },
+ {
+  "nombre": "logo streaming copa sin fondo.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 653362525,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1089
+    },
+    {}
+   ],
+   "format": {
+    "duration": "16.116100"
+   }
+  }
+ },
+ {
+  "nombre": "MLC blanco.mov",
+  "carpeta": "CONT. VIVO YOUTUBE/Logos programas animados",
+  "tipo": "application/octet-stream",
+  "bytes": 24872257,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 844,
+     "height": 535
+    },
+    {}
+   ],
+   "format": {
+    "duration": "8.900000"
+   }
+  }
+ },
+ {
+  "nombre": "2 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 3657269,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#f9f9f9",
+   "#b2b2b2",
+   "#5a5958",
+   "#474746",
+   "#393937",
+   "#2c2c2a",
+   "#222220"
+  ]
+ },
+ {
+  "nombre": "3 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 4552746,
+  "tamano": [
+   8001,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#f8f8f8",
+   "#c4c4c4",
+   "#686766",
+   "#4c4c4b",
+   "#373735",
+   "#2a2a28",
+   "#1e1d1c"
+  ]
+ },
+ {
+  "nombre": "4 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 4744932,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#f3f3f2",
+   "#c9c9c9",
+   "#807f7f",
+   "#5b5b5a",
+   "#393937",
+   "#2c2c2a",
+   "#20201e"
+  ]
+ },
+ {
+  "nombre": "Reacción 1 persona.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 3847999,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#f9f9f9",
+   "#b0b0af",
+   "#5d5d5c",
+   "#444443",
+   "#343432",
+   "#2b2b29",
+   "#222220"
+  ]
+ },
+ {
+  "nombre": "Reacción 2 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 4111070,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#efefef",
+   "#a8a8a7",
+   "#595958",
+   "#3f3f3d",
+   "#31312f",
+   "#2a2a29",
+   "#212120"
+  ]
+ },
+ {
+  "nombre": "Reacción 3 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 4160327,
+  "tamano": [
+   8001,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#feffff",
+   "#f8f8f8",
+   "#545453",
+   "#3e3e3c",
+   "#2e2e2c",
+   "#222221"
+  ]
+ },
+ {
+  "nombre": "Reacción 4 personas.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS",
+  "tipo": "image/png",
+  "bytes": 4726578,
+  "tamano": [
+   8000,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#dbdbda",
+   "#a0a09f",
+   "#636361",
+   "#2f2f2d",
+   "#272725",
+   "#21201f",
+   "#161514"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 1.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 4149371,
+  "tamano": [
+   8001,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#c7c7c7",
+   "#474645",
+   "#2c2c2b",
+   "#262524",
+   "#212120",
+   "#1d1d1c",
+   "#181717"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 2.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 4612844,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#d9d9d9",
+   "#5c5c5b",
+   "#2f2f2e",
+   "#272726",
+   "#232322",
+   "#1f1f1e",
+   "#181817"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 3.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 5841485,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#d0d0d0",
+   "#565655",
+   "#323230",
+   "#292827",
+   "#232322",
+   "#1f1f1e",
+   "#181817"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 4.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 6294361,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#fffffe",
+   "#feffff",
+   "#d2d2d1",
+   "#646463",
+   "#2f2e2d",
+   "#212120",
+   "#181717"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 5.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 4397440,
+  "tamano": [
+   8001,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#cacaca",
+   "#585857",
+   "#313130",
+   "#272726",
+   "#222221",
+   "#1e1e1d",
+   "#171716"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 6.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 4916292,
+  "tamano": [
+   8001,
+   4500
+  ],
+  "colores": [
+   "#ffffff",
+   "#e9e9e9",
+   "#818180",
+   "#353534",
+   "#2a2a29",
+   "#242423",
+   "#201f1f",
+   "#191818"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 7.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 4934338,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#feffff",
+   "#e6e6e6",
+   "#737372",
+   "#30302f",
+   "#242423",
+   "#1f1f1e",
+   "#181817"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 8.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 5257079,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#d1d1d1",
+   "#737272",
+   "#373736",
+   "#292928",
+   "#232322",
+   "#1f1e1e",
+   "#171716"
+  ]
+ },
+ {
+  "nombre": "Marco Negro 9.png",
+  "carpeta": "CONT. VIVO YOUTUBE/MARCOS NEGROS NUEVOS",
+  "tipo": "image/png",
+  "bytes": 9969927,
+  "tamano": [
+   8001,
+   4501
+  ],
+  "colores": [
+   "#ffffff",
+   "#969695",
+   "#383736",
+   "#2b2a29",
+   "#262525",
+   "#222221",
+   "#1e1d1d",
+   "#181717"
+  ]
+ },
+ {
+  "nombre": "acomodado ya volvemos.mov",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "application/octet-stream",
+  "bytes": 1117143862,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540
+    },
+    {}
+   ],
+   "format": {
+    "duration": "88.400000"
+   }
+  }
+ },
+ {
+  "nombre": "banner comu.mov",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "application/octet-stream",
+  "bytes": 157255870,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540
+    },
+    {}
+   ],
+   "format": {
+    "duration": "38.700000"
+   }
+  }
+ },
+ {
+  "nombre": "comunidad sube 21-9.mov",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "application/octet-stream",
+  "bytes": 513147789,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540
+    },
+    {}
+   ],
+   "format": {
+    "duration": "70.000000"
+   }
+  }
+ },
+ {
+  "nombre": "contacto .mov",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "application/octet-stream",
+  "bytes": 115802567,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    },
+    {}
+   ],
+   "format": {
+    "duration": "29.366667"
+   }
+  }
+ },
+ {
+  "nombre": "FIN proxima parada.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 120073644,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "PE- DQV.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 115251496,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "61.760000"
+   }
+  }
+ },
+ {
+  "nombre": "Prox Parada chicha.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 120058732,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "Prox parada EL AMPLI.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 120002824,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "Prox Parada Estacion Freak.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 120097238,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "Ya com MLC.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 119784741,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "Ya com SC.mp4",
+  "carpeta": "CONT. VIVO YOUTUBE",
+  "tipo": "video/mp4",
+  "bytes": 119752754,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "64.000000"
+   }
+  }
+ },
+ {
+  "nombre": "1.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 7110,
+  "tamano": [
+   500,
+   500
+  ],
+  "error_previa": "not enough arguments for format string"
+ },
+ {
+  "nombre": "10.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 6104,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#c5ff00",
+   "#c1ff00",
+   "#c5f921",
+   "#9dbf33",
+   "#293405",
+   "#010000",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "11.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 5502,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#c8ff00",
+   "#c6ff00",
+   "#c4ff00",
+   "#c1ff00",
+   "#9ccc00",
+   "#485f00",
+   "#2f3f00",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "12.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 5503,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#ececec",
+   "#aaaaaa",
+   "#5f5f5f",
+   "#4d4d4d",
+   "#404040",
+   "#313131",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "13.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 5365,
+  "tamano": [
+   500,
+   500
+  ],
+  "error_previa": "not enough arguments for format string"
+ },
+ {
+  "nombre": "2.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 7438,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#c6ff00",
+   "#c1ff00",
+   "#bfdd62",
+   "#95b042",
+   "#676d54",
+   "#0e1107",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "3.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 7420,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#c7ff00",
+   "#c3ff00",
+   "#c1ff00",
+   "#a8dd00",
+   "#85b000",
+   "#303f00",
+   "#010000",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "4.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 7425,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#efefef",
+   "#cacaca",
+   "#b0b0b0",
+   "#878787",
+   "#4f4f4f",
+   "#111111",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "5.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 7110,
+  "tamano": [
+   500,
+   500
+  ],
+  "error_previa": "not enough arguments for format string"
+ },
+ {
+  "nombre": "6.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 6100,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#c3ff00",
+   "#f2f9d9",
+   "#b2bf8c",
+   "#5f615a",
+   "#2f2f2f",
+   "#14160f",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "7.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 5818,
+  "tamano": [
+   500,
+   500
+  ],
+  "error_previa": "not enough arguments for format string"
+ },
+ {
+  "nombre": "8.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 6090,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#c8ff00",
+   "#c2ff00",
+   "#c1ff00",
+   "#bdf900",
+   "#91bf00",
+   "#283400",
+   "#010000",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "9.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 6092,
+  "tamano": [
+   500,
+   500
+  ],
+  "colores": [
+   "#ffffff",
+   "#fefefe",
+   "#f3f3f3",
+   "#bfbfbf",
+   "#616161",
+   "#2f2f2f",
+   "#161616",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "subepng-10.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 30531,
+  "tamano": [
+   3563,
+   1376
+  ],
+  "colores": [
+   "#c9ff00",
+   "#c7ff00",
+   "#c4ff00",
+   "#c1ff00",
+   "#abe200",
+   "#5d7a00",
+   "#1a2300",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "subepng-11.png",
+  "carpeta": "Logos SUBE",
+  "tipo": "image/png",
+  "bytes": 31748,
+  "tamano": [
+   3563,
+   1376
+  ],
+  "colores": [
+   "#ffffff",
+   "#c6ff00",
+   "#c1ff00",
+   "#dee9bb",
+   "#9aa088",
+   "#424732",
+   "#0d0e0b",
+   "#000000"
+  ]
+ },
+ {
+  "nombre": "AMPLI 2 (2).png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3246928,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#f6ffd9",
+   "#e2e6b2",
+   "#c29e84",
+   "#d66b51",
+   "#e05f43",
+   "#e45738",
+   "#593f3b",
+   "#0c161d"
+  ]
+ },
+ {
+  "nombre": "AMPLI 2.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3460957,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#beca6c",
+   "#d27257",
+   "#e46042",
+   "#cd634b",
+   "#a34a37",
+   "#28282b",
+   "#0b1318",
+   "#020303"
+  ]
+ },
+ {
+  "nombre": "CYL 1 (2).png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3558759,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#fcf3f7",
+   "#afe580",
+   "#e893b6",
+   "#8d9990",
+   "#e7519d",
+   "#e02aaf",
+   "#a45a8e",
+   "#5c2146"
+  ]
+ },
+ {
+  "nombre": "CYL 1.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3978635,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#fcf2f2",
+   "#aee47f",
+   "#e79396",
+   "#8d9786",
+   "#e35369",
+   "#e43353",
+   "#a65a62",
+   "#55232c"
+  ]
+ },
+ {
+  "nombre": "DQV 1 (2).png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 2934496,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#fcfcfc",
+   "#e9fab1",
+   "#f3f2ec",
+   "#e0cebc",
+   "#ac665e",
+   "#812f36",
+   "#d30805",
+   "#4b0d17"
+  ]
+ },
+ {
+  "nombre": "DQV 1.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 2826662,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#f0fec3",
+   "#ddc2a4",
+   "#c34847",
+   "#58373f",
+   "#cf0907",
+   "#cf0503",
+   "#c70705",
+   "#4e0a12"
+  ]
+ },
+ {
+  "nombre": "EF 2 (2).png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3389810,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#fefbfb",
+   "#d6eb94",
+   "#c5adc1",
+   "#8787a9",
+   "#8166b9",
+   "#7e5da8",
+   "#4b4e6d",
+   "#221625"
+  ]
+ },
+ {
+  "nombre": "EF 2.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3517550,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#d8e88e",
+   "#b6aad2",
+   "#ae8dd4",
+   "#9988cc",
+   "#82668d",
+   "#404867",
+   "#2a173a",
+   "#110c2b"
+  ]
+ },
+ {
+  "nombre": "FIN 1.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3612816,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#e7fca4",
+   "#d8c3ac",
+   "#dd9fc4",
+   "#e199c8",
+   "#a58778",
+   "#69544a",
+   "#281f22"
+  ]
+ },
+ {
+  "nombre": "FIN 2.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3559480,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#f1ecf2",
+   "#dbef8d",
+   "#f4b4e3",
+   "#cbb5aa",
+   "#ef91d9",
+   "#c68ba1",
+   "#765f53",
+   "#2d2426"
+  ]
+ },
+ {
+  "nombre": "MLC 1.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3912819,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#e7fcc3",
+   "#7ff7a0",
+   "#3cf6a2",
+   "#33e68d",
+   "#71d5ad",
+   "#838374",
+   "#2e2325",
+   "#080e24"
+  ]
+ },
+ {
+  "nombre": "MLC 2.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3651230,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#e6fdaa",
+   "#bbd2cb",
+   "#56d49f",
+   "#36b479",
+   "#587f60",
+   "#139457",
+   "#342827",
+   "#080f24"
+  ]
+ },
+ {
+  "nombre": "SC 1 (2).png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3109831,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#f9fafa",
+   "#f4edec",
+   "#e7d3cb",
+   "#80d15c",
+   "#c67368",
+   "#456554",
+   "#d30a08",
+   "#341c1a"
+  ]
+ },
+ {
+  "nombre": "SC 1.png",
+  "carpeta": "PORTADAS YOUTUBE",
+  "tipo": "image/png",
+  "bytes": 3563595,
+  "tamano": [
+   1920,
+   1080
+  ],
+  "colores": [
+   "#ffffff",
+   "#d3eb86",
+   "#d69e96",
+   "#47967d",
+   "#c32e42",
+   "#be1830",
+   "#7b4d47",
+   "#482325"
+  ]
+ },
+ {
+  "nombre": "59c3ca7c-1d74-48c8-a826-59406f06fa5e.png",
+  "carpeta": "",
+  "tipo": "image/png",
+  "bytes": 2460523,
+  "tamano": [
+   1672,
+   941
+  ],
+  "colores": [
+   "#3f3e3d",
+   "#30302e",
+   "#2a2a28",
+   "#272625",
+   "#242423",
+   "#212120",
+   "#1c1c1b",
+   "#171716"
+  ]
+ },
+ {
+  "nombre": "Animación SUBE.mp4",
+  "carpeta": "",
+  "tipo": "video/mp4",
+  "bytes": 407815,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    },
+    {}
+   ],
+   "format": {
+    "duration": "3.737067"
+   }
+  }
+ },
+ {
+  "nombre": "paseito tuitero freak.mp4",
+  "carpeta": "",
+  "tipo": "video/mp4",
+  "bytes": 2996289034,
+  "video": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    },
+    {}
+   ],
+   "format": {
+    "duration": "2455.933333"
+   }
+  }
+ }
+]
