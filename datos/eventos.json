@@ -1,0 +1,37 @@
+{
+  "_nota": "Próximos eventos para el banner «Sacá tu pasaje». Datos de los posteos de Instagram (docs/HISTORIAL.md, sección 9). Fecha y hora de Argentina (-03:00). Los colores salen de cada flyer.",
+  "eventos": [
+    {
+      "slug": "vermu-interferencia-6-anios",
+      "inicio": "2026-12-04T19:00:00-03:00",
+      "fecha_texto": "4·12·2026",
+      "hora_texto": "Desde las 19 h",
+      "titulo": "Vermú Interferencia",
+      "titulo_destacado": "6 años",
+      "bajada": "Cierre de la 10.ª temporada de El Amplificador",
+      "lugar": "Bar de Fábrica",
+      "direccion": "64 n.º 523 entre 5 y 6",
+      "detalles": ["Transmisión en vivo por SUBE Canal", "Capacidad ultra limitada"],
+      "entrada": "Últimas anticipadas en alltickets.com.ar",
+      "link": "https://www.alltickets.com.ar/",
+      "link_texto": "Sacá tu pasaje",
+      "colores": {"fondo": "#1f4a2b", "texto": "#f3efc6", "caja": "#e4262c", "caja_texto": "#f3efc6", "talon": "#f3efc6", "talon_texto": "#121212"}
+    },
+    {
+      "slug": "pop-para-divertirse-karaoke",
+      "inicio": "2026-12-10T20:00:00-03:00",
+      "fecha_texto": "Jueves 10/12",
+      "hora_texto": "20 h",
+      "titulo": "Pop para divertirse vol. II",
+      "titulo_destacado": "Edición karaoke",
+      "bajada": "Último programa del año de Chicha y Limonada",
+      "lugar": "Casa Chicha",
+      "direccion": "15 y 61",
+      "detalles": ["Mercds, Mora de Marco, Piki Pilar, Gabo, Francesca, Rara, Kiki Victoria, Dieki, Srta. Novio y Estefantastik, Sil Dagna y Mica Cortese, Teo Roux y Santina"],
+      "entrada": "Entrada libre y gratuita",
+      "link": "",
+      "link_texto": "",
+      "colores": {"fondo": "#22091f", "texto": "#ffffff", "caja": "#d9ff2e", "caja_texto": "#121212", "talon": "#ff2d9b", "talon_texto": "#22091f"}
+    }
+  ]
+}

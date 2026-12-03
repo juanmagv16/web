@@ -1,0 +1,19 @@
+{
+  "_nota": "Banner exclusivo de Roots. Textos y colores del zócalo de su PNT («zocalo SUBE CANAL.mov», 3/12/2026). El beneficio sale de datos/comercios.json (slug roots-cooperativa).",
+  "slug": "roots-cooperativa",
+  "horario_titulo": "Horario de atención",
+  "horarios": [["Mar a Sáb", "12:00 a 15:00"], ["Mar a Dom", "19:00 a 23:00"]],
+  "instagram": "roots_cooperativa",
+  "whatsapp": "221-560-6991",
+  "envios": "¡Envíos a domicilio!",
+  "logo": "assets/banners/roots/logo-crema.webp",
+  "_fotos": "Recortadas sin fondo de los cuadros del zócalo. El nombre del archivo ubica cada foto en el banner (style.css, .roots-foto--<nombre>).",
+  "fotos": [
+    ["assets/banners/roots/pizzas.webp", "Pizzas de Roots"],
+    ["assets/banners/roots/pan.webp", "Pan multicereal Masa Madre"],
+    ["assets/banners/roots/empanada.webp", "Empanada de Roots"],
+    ["assets/banners/roots/ensalada.webp", "Ensalada de Roots"],
+    ["assets/banners/roots/cervezas.webp", "Cervezas Roots"]
+  ],
+  "colores": {"azul": "#1b2a53", "verde": "#07b776", "crema": "#f6f1c7", "salmon": "#f7b8ae"}
+}
