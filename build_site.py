@@ -2048,6 +2048,40 @@ def banner_rotador_fino_html():
 </section>""".format(_escenas([(h, "") for h in finos], "Banners de SUBE", cada=10))
 
 
+def banners_fotos():
+    """Banners de comercios hechos con piezas del equipo (datos/banners-fotos.json)."""
+    import json
+    ruta = os.path.join(ROOT, "datos", "banners-fotos.json")
+    if not os.path.exists(ruta):
+        return {}
+    with open(ruta, encoding="utf-8") as fh:
+        return {b["slug"]: b for b in json.load(fh).get("banners") or []}
+
+
+def banner_fotos_html(slug):
+    """Banner cuadrado de un comercio con sus piezas: las escenas se turnan
+    (la siguiente sube), la foto hace un zoom suave y lleva la flecha de SUBE.
+    Todo el banner lleva al enlace; los puntos quedan por encima."""
+    e = html.escape
+    b = banners_fotos().get(slug)
+    if not b:
+        return ""
+    escenas = []
+    for src, alt in b.get("escenas") or []:
+        if not os.path.exists(os.path.join(ROOT, src)):
+            avisar("Banner de {}: falta la imagen {}".format(b["nombre"], src))
+            continue
+        escenas.append(('<img src="{}?v={}" alt="{}" width="720" height="720" decoding="async">'.format(e(src), _version(src), e(alt)), ""))
+    if not escenas:
+        return ""
+    return """<section class="bnr bnr-cuadro bnr-fotos" aria-label="{nombre}">
+  {escenas}
+  <a class="bnr-fotos-enlace" href="{enlace}" aria-label="{nombre}: ver beneficios de la Comunidad de Pasajerxs"></a>
+  {flecha}
+</section>""".format(nombre=e(b["nombre"]), enlace=e(b.get("enlace") or "comunidad.html#beneficios"), flecha=FLECHA,
+                     escenas=_escenas(escenas, b["nombre"], cada=6))
+
+
 def banner_relevo_html(primero, respaldo):
     """Un espacio que nunca queda vacío: si el primer banner se oculta solo
     (por ejemplo, «Sacá tu pasaje» sin eventos), aparece el de respaldo."""
@@ -2079,9 +2113,9 @@ if __name__ == "__main__":
                 if visible("noticias") and NEWS else "",
                 banner_franja=banner_rotador_fino_html(),
                 banner_cuadros="\n".join(h for h in (
-                    banner_roots_html(),
+                    banner_fotos_html("mascaro"),
                     banner_relevo_html(banner_eventos_html(), banner_proxima_parada_html()),
-                    banner_casa_chicha_html(),
+                    banner_fotos_html("refugio62"),
                 ) if h),
             ),
             depth=0,

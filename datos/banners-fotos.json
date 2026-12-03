@@ -1,0 +1,23 @@
+{
+  "_nota": "Banners de comercios armados con piezas del equipo (zip «Banners web SUBE 2», 3/12/2026): cada escena es una imagen de 720 × 720 con el texto ya incluido. El «alt» repite ese texto para quien no ve la imagen.",
+  "banners": [
+    {
+      "slug": "mascaro",
+      "nombre": "Librería Mascaró",
+      "enlace": "comunidad.html#beneficios",
+      "escenas": [
+        ["assets/banners/mascaro/beneficio.webp", "Librería Mascaró: 10% OFF para la comunidad"],
+        ["assets/banners/mascaro/horario.webp", "Librería Mascaró. Horario de atención: lunes a viernes de 9 a 19 h; sábados de 10 a 13 h"]
+      ]
+    },
+    {
+      "slug": "refugio62",
+      "nombre": "Refugio 62",
+      "enlace": "comunidad.html#beneficios",
+      "escenas": [
+        ["assets/banners/refugio62/beneficio.webp", "Refugio 62: 10% OFF para la comunidad"],
+        ["assets/banners/refugio62/horario.webp", "Refugio 62. Horario de atención: todos los días desde las 17:00 h"]
+      ]
+    }
+  ]
+}
