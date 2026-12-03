@@ -45,3 +45,15 @@ No se tocaron `CNAME`, el menú ni las otras páginas (se regeneraron iguales).
 
 - Link directo de las anticipadas de Vermú Interferencia (hoy, la portada de alltickets.com.ar).
 - Fotos originales de los productos de Roots (las actuales son recortes del video).
+
+## Actualización: Mascaró y Refugio 62 en lugar de Roots y Casa Chicha
+
+| Espacio | Antes (banner animado) | Ahora (banner animado) |
+|---|---|---|
+| Cuadrado 1 | Roots | **Librería Mascaró**: alterna el beneficio («10% OFF para la comunidad») y el horario de atención |
+| Cuadrado 3 | Casa Chicha | **Refugio 62**: alterna el beneficio («10% OFF para la comunidad») y el horario de atención |
+
+- Son las piezas del equipo («Banners web SUBE 2»): las escenas se turnan subiendo cada 6 s, con un zoom suave y la flecha de SUBE. Todo el banner lleva a los beneficios de Comunidad.
+- Archivos nuevos: `assets/banners/mascaro/`, `assets/banners/refugio62/`, `datos/banners-fotos.json` (imágenes y su texto alternativo). Cambian `build_site.py` (función `banner_fotos_html` y los cuadrados de la Home), `style.css` (bloque «7 y 8») e `index.html`.
+- Los banners de Roots y Casa Chicha quedan en el código, listos para volver a usarse.
+- Probado en compu (1440 px) y celular (375 px), sin desbordes ni errores en la consola.
