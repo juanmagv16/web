@@ -115,7 +115,7 @@ def footer_html(depth):
 </footer>'''.format(u=u, mail=MAIL_ICON, ig=IG_ICON_16, tiktok=TIKTOK_ICON, x=X_ICON, yt=YOUTUBE_ICON)
 
 
-def page_html(title, description, body, depth, active, extra_scripts=None, body_id=None, noindex=False):
+def page_html(title, description, body, depth, active, extra_scripts=None, body_id=None, noindex=False, extra_head=""):
     extra_scripts = extra_scripts or []
     scripts = "\n".join('<script src="{u}assets/{s}"></script>'.format(u=up(depth), s=s) for s in extra_scripts)
     return '''<!DOCTYPE html>
@@ -133,7 +133,7 @@ def page_html(title, description, body, depth, active, extra_scripts=None, body_
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="{u}assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{u}style.css">
+<link rel="stylesheet" href="{u}style.css">{extra_head}
 </head>
 <body>
 
@@ -160,6 +160,7 @@ def page_html(title, description, body, depth, active, extra_scripts=None, body_
         body=body,
         footer=footer_html(depth),
         scripts=scripts,
+        extra_head=("\n" + extra_head) if extra_head else "",
     ).replace("\n\n\n", "\n\n")
 
 
@@ -209,26 +210,13 @@ HOME_BODY = '''{franja_programas}  <section class="hero">
 
 {noticias_destacadas}  <section class="sponsors">
     <div class="wrap">
+      <!-- Banners animados (12/2026): franja que turna 3 banners y 3 cuadrados.
+           Se generan en build_site.py (bloque «BANNERS ANIMADOS») con los datos de datos/. -->
       <div class="sponsor-slots">
-        <a class="sponsor-slot sponsor-slot--banner sponsor-banner" href="comunidad.html#beneficios" aria-label="Sponsors oficiales: Roots Cooperativa, Refugio 62 y Tatana">
-          <img class="sponsor-banner-title" src="assets/sponsors/sponsors-oficiales-titulo.jpg" alt="" width="628" height="396" loading="lazy">
-          <span class="sponsor-banner-logos">
-            <img src="assets/sponsors/logo-roots-cooperativa.png" alt="Roots Cooperativa" loading="lazy">
-            <img src="assets/sponsors/logo-refugio-62.png" alt="Refugio 62" loading="lazy">
-            <img src="assets/sponsors/logo-tatana.png" alt="Tatana" loading="lazy">
-          </span>
-        </a>
+{banner_franja}
 
         <div class="sponsor-slot-row">
-          <a class="sponsor-slot sponsor-slot--square sponsor-slot--image sponsor-slot--logo" href="contacto.html">
-            <img src="assets/sponsors/cuadrado-roots.webp" alt="Roots Cooperativa" width="357" height="357" loading="lazy">
-          </a>
-          <a class="sponsor-slot sponsor-slot--square sponsor-slot--image sponsor-slot--logo" href="contacto.html">
-            <img src="assets/sponsors/cuadrado-mascaro.webp" alt="Librería Mascaró" width="640" height="640" loading="lazy">
-          </a>
-          <a class="sponsor-slot sponsor-slot--square sponsor-slot--image sponsor-slot--logo" href="contacto.html">
-            <img src="assets/sponsors/cuadrado-casa-chicha.webp" alt="Casa Chicha" width="639" height="640" loading="lazy">
-          </a>
+{banner_cuadros}
         </div>
       </div>
     </div>
@@ -1587,6 +1575,495 @@ def program_body(p):
 # ============================================================
 # ESCRITURA DE ARCHIVOS
 # ============================================================
+# ============================================================
+# BANNERS ANIMADOS (rama «banners», 12/2026)
+# Formato: cuadrado, como los espacios de publicidad de la Home de
+# subecanal.com.ar (357 × 357 px en compu, 339 × 339 en celular; se
+# pide a 720 × 720). Todo se mide en cqw (centésimas del ancho del
+# banner), así el diseño escala entero.
+# Se generan con los datos de datos/: nada escrito a mano.
+# ============================================================
+def comercios_adheridos():
+    """Comercios de la planilla con beneficios (sin los auspiciantes)."""
+    comercios = comercios_planilla()
+    return [c for c in comercios if c.get("tipo") != "auspiciante"] if comercios else None
+
+
+FLECHA = '<img class="bnr-flecha" src="assets/banners/flecha-lima.webp" alt="" width="26" height="25">'
+
+
+def _version(path):
+    import hashlib
+    with open(os.path.join(ROOT, path), "rb") as fh:
+        return hashlib.md5(fh.read()).hexdigest()[:8]
+
+
+def _estilo_colores(col):
+    """Colores de un flyer → variables CSS --evt-… (solo valores #hex)."""
+    return ";".join("--evt-{}:{}".format(k.replace("_", "-"), v) for k, v in (col or {}).items()
+                    if re.match(r"^#[0-9a-fA-F]{3,8}$", str(v)))
+
+
+def _boleto_beneficio(beneficios):
+    """«15% de descuento en servicio técnico» → ("15% OFF", "Servicio técnico").
+    Solo reacomoda el texto de la planilla: si no tiene la forma «N% …», va entero."""
+    grande, condiciones = None, []
+    for b in beneficios:
+        m = re.match(r"^\s*(\d+\s*%)\s*(de descuento)?\s*(.*)$", b, re.I)
+        if not m:
+            return None, " · ".join(beneficios)
+        pct = m.group(1).replace(" ", "") + (" OFF" if m.group(2) else "")
+        if grande and pct != grande:
+            return None, " · ".join(beneficios)
+        grande = pct
+        resto = re.sub(r"^en\s+", "", m.group(3).strip(), flags=re.I)
+        if resto:
+            condiciones.append(resto)
+    condicion = " y ".join(condiciones)
+    return grande, condicion[:1].upper() + condicion[1:]
+
+
+def _logo_comercio(c, alt=True, ancho=96):
+    e = html.escape
+    logo_path = c.get("logo") or "assets/socios/planilla/{}.webp".format(c["slug"])
+    if logo_path and os.path.exists(os.path.join(ROOT, logo_path)):
+        return '<img src="{}?v={}" alt="{}" width="{w}" height="{w}" decoding="async">'.format(
+            e(logo_path), _version(logo_path), e(c["nombre"]) if alt else "", w=ancho)
+    avisar("Banners: falta el logo de {}".format(c["nombre"]))
+    return '<span class="bol-inicial">{}</span>'.format(e(c["nombre"][:1].upper()))
+
+
+def _escenas(escenas, etiqueta, cada=6):
+    """Escenas que se turnan (una a la vez; la siguiente sube). Los puntos
+    permiten elegir una; con «reducir movimiento» no cambian solas."""
+    return """<div class="esc-pista" data-cada="{cada}" aria-roledescription="carrusel" aria-label="{et}">
+{esc}
+  </div>
+  <div class="esc-puntos"></div>""".format(cada=cada, et=html.escape(etiqueta), esc="\n".join(
+        '    <div class="esc{act}"{extra}>{html}</div>'.format(act=" esc--activa" if k == 0 else "", extra=x, html=h)
+        for k, (h, x) in enumerate(escenas)))
+
+
+# ---------- Banner 1 · Todos a bordo ----------
+def boleto_comercio_html(c, oculto=False):
+    e = html.escape
+    grande, condicion = _boleto_beneficio(c.get("beneficios") or [])
+    return """<li class="boleto"{oculto}>
+          <span class="bol-etq">Parada<br>amiga</span>
+          <span class="bol-disco">{disco}</span>
+          <span class="bol-ben"><small>Beneficio</small>{grande}<span class="bol-cond">{cond}</span></span>
+          <img class="bol-flecha" src="assets/banners/flecha-lima.webp" alt="" width="26" height="25">
+        </li>""".format(
+        oculto=' aria-hidden="true"' if oculto else "",
+        disco=_logo_comercio(c, alt=not oculto),
+        grande="<strong>{}</strong>".format(e(grande)) if grande else "",
+        cond=e(condicion))
+
+
+def banner_todos_a_bordo_html():
+    comercios = comercios_adheridos()
+    if not comercios:
+        avisar("Banner «Todos a bordo»: no hay copia de la planilla de comercios (datos/comercios.json)")
+        return ""
+    return """<section class="bnr bnr-cuadro bnr-bordo" aria-label="Comercios adheridos a la Comunidad de Pasajerxs">
+  <div class="bnr-bordo-tira">
+    <ul class="bnr-bordo-col" style="--n:{n}" tabindex="0" aria-label="{n} comercios adheridos">
+        {boletos}
+        {copia}
+    </ul>
+  </div>
+  <div class="bnr-bordo-cierre">
+    <span class="bnr-etq">Línea 404</span>
+    <p class="bnr-bordo-titulo">Subite a la <em>comunidad</em></p>
+    <a href="comunidad.html#asociate" class="bnr-btn">Quiero ser pasajerx</a>
+    {flecha}
+  </div>
+</section>""".format(n=len(comercios), flecha=FLECHA,
+                     boletos="\n        ".join(boleto_comercio_html(c) for c in comercios),
+                     copia="\n        ".join(boleto_comercio_html(c, oculto=True) for c in comercios))
+
+
+# ---------- Banner 5 · Sacá tu pasaje ----------
+EVENTO_VISIBLE_DESPUES_HORAS = 48   # con el sello «VIAJE REALIZADO», y después sale solo
+
+
+def eventos_proximos():
+    """Eventos de datos/eventos.json ordenados por fecha, sin los que ya
+    pasaron hace más de EVENTO_VISIBLE_DESPUES_HORAS."""
+    import json
+    from datetime import datetime, timedelta, timezone
+    ruta = os.path.join(ROOT, "datos", "eventos.json")
+    if not os.path.exists(ruta):
+        return []
+    with open(ruta, encoding="utf-8") as fh:
+        eventos = json.load(fh).get("eventos") or []
+    ahora = datetime.now(timezone.utc)
+    vigentes = []
+    for ev in eventos:
+        try:
+            inicio = datetime.fromisoformat(ev["inicio"])
+        except (KeyError, ValueError):
+            avisar("Banner «Sacá tu pasaje»: fecha mal escrita en el evento {}".format(ev.get("slug", "?")))
+            continue
+        if inicio + timedelta(hours=EVENTO_VISIBLE_DESPUES_HORAS) > ahora:
+            vigentes.append((inicio, ev))
+    return [ev for _, ev in sorted(vigentes, key=lambda x: x[0])]
+
+
+def boleto_evento_html(ev):
+    e = html.escape
+    detalles = " · ".join(e(d) for d in ev.get("detalles") or [])
+    boton = ('<a class="evt-btn" href="{}" target="_blank" rel="noopener">{}</a>'.format(e(ev["link"]), e(ev.get("link_texto") or ev["link"]))
+             if ev.get("link") else "")
+    return """<article class="evt" style="{estilo}" data-inicio="{inicio}" data-dura-horas="{horas}">
+        <div class="evt-cuerpo">
+          <p class="evt-cuando"><span>{fecha}</span><span>{hora}</span></p>
+          <h3 class="evt-titulo">{titulo} <em>{destacado}</em></h3>
+          <p class="evt-bajada">{bajada}</p>
+          <p class="evt-lugar">{lugar} <span>{direccion}</span></p>
+          <p class="evt-detalles">{detalles}</p>
+        </div>
+        <div class="evt-talon">
+          <div class="evt-cuenta" aria-hidden="true"></div>
+          <p class="evt-entrada">{entrada}</p>
+          {boton}
+        </div>
+        <p class="evt-sello" hidden>Viaje realizado</p>
+      </article>""".format(
+        estilo=e(_estilo_colores(ev.get("colores"))), inicio=e(ev["inicio"]), horas=EVENTO_VISIBLE_DESPUES_HORAS,
+        fecha=e(ev.get("fecha_texto", "")), hora=e(ev.get("hora_texto", "")),
+        titulo=e(ev.get("titulo", "")), destacado=e(ev.get("titulo_destacado", "")),
+        bajada=e(ev.get("bajada", "")), lugar=e(ev.get("lugar", "")), direccion=e(ev.get("direccion", "")),
+        detalles=detalles, entrada=e(ev.get("entrada", "")), boton=boton)
+
+
+def banner_eventos_html():
+    eventos = eventos_proximos()
+    if not eventos:
+        return ""
+    return """<section class="bnr bnr-cuadro bnr-eventos" aria-label="Próximos eventos">
+  <p class="bnr-eventos-h">Sacá tu pasaje {flecha}</p>
+  {escenas}
+</section>""".format(flecha=FLECHA, escenas=_escenas([(boleto_evento_html(ev), "") for ev in eventos], "Próximos eventos", cada=7))
+
+
+# ---------- Banner 4 · Próxima parada ----------
+def programas_con_horario():
+    """Programas de datos/programacion.csv con día, hora, frecuencia y fecha
+    de referencia: lo necesario para calcular la próxima emisión."""
+    out = []
+    for f in programacion_planilla():
+        dia = _slugify(f.get("dia_semana", ""))
+        if not (dia in DIA_LABEL_ES and re.match(r"^\d{1,2}:\d{2}", f.get("hora", ""))
+                and f.get("frecuencia_dias", "").isdigit() and re.match(r"^\d{4}-\d{2}-\d{2}$", f.get("fecha_referencia", ""))):
+            continue
+        out.append({
+            "slug": f["slug"],
+            "nombre": nombre_programa(f),
+            "conduce": conductores(f),
+            "dia": dia,
+            "hora": f["hora"][:5].zfill(5),
+            "cada": int(f["frecuencia_dias"]),
+            "ref": f["fecha_referencia"],
+            "logo": logo_programa(f),
+            "perfil": "programas/{}.html".format(f["slug"]) if f["slug"] in perfiles() else "",
+        })
+    return out
+
+
+def banner_proxima_parada_html():
+    import json
+    progs = programas_con_horario()
+    if not progs:
+        avisar("Banner «Próxima parada»: no hay programas con día y hora en datos/programacion.csv")
+        return ""
+    datos = html.escape(json.dumps(progs, ensure_ascii=False, separators=(",", ":")))
+    return """<section class="bnr bnr-cuadro bnr-parada" data-programas="{datos}" aria-label="Próxima parada de la programación">
+  <div class="bnr-led" aria-hidden="true"><div class="bnr-led-corre"></div></div>
+  <div class="bnr-parada-panel" aria-live="polite">
+    <div class="bnr-parada-logo"></div>
+    <p class="bnr-parada-etq">Próxima parada</p>
+    <p class="bnr-parada-nombre"></p>
+    <p class="bnr-parada-cuando"></p>
+    <p class="bnr-parada-conduce"></p>
+  </div>
+  <ol class="bnr-recorrido" aria-label="Recorrido de la semana"></ol>
+</section>""".format(datos=datos)
+
+
+# ---------- Banner 2 · Tu recorrido como pasajerx ----------
+# Textos tomados de Comunidad (COMUNIDAD_BODY): pasos, sorteos y aportes.
+# Si cambian allá, cambiarlos también acá.
+RECORRIDO_PARADAS = [
+    ("Asociate", "Elegí tu aporte y sumate a la Comunidad de Pasajerxs."),
+    ("Activá tu pase", "Si aportás a la comunidad, ya estás en la lista: no hace falta registrarte."),
+    ("Mostralo", "Mostrá tu pase en los comercios adheridos y usá el beneficio."),
+    ("Sorteos exclusivos para pasajerxs", "En SUBE Canal hacemos sorteos todos los meses."),
+]
+RECORRIDO_APORTES = [("Aporte mensual", "$5.000", "/ mes", False),
+                     ("Aporte mensual", "$7.500", "/ mes", True),
+                     ("Aporte único", "A voluntad", "", False)]
+
+
+def banner_recorrido_html():
+    e = html.escape
+    paradas = "".join(
+        '<li class="rec-parada" style="--i:{i}"><strong>{t}</strong><span>{d}</span></li>'.format(i=k, t=e(t), d=e(d))
+        for k, (t, d) in enumerate(RECORRIDO_PARADAS))
+    aportes = "".join(
+        '<li{cls}><span>{t}</span><b>{p}</b><small>{s}</small>{tag}</li>'.format(
+            cls=' class="es-recomendado"' if rec else "", t=e(t), p=e(p), s=e(s),
+            tag='<em>Recomendado</em>' if rec else "")
+        for t, p, s, rec in RECORRIDO_APORTES)
+    escena1 = """<p class="bnr-volanta">Comunidad de pasajerxs</p>
+      <h3 class="rec-titulo">Tu recorrido como <em>pasajerx</em></h3>
+      <ol class="rec-linea" style="--paradas:{n}">{paradas}</ol>""".format(n=len(RECORRIDO_PARADAS), paradas=paradas)
+    escena2 = """<p class="bnr-etq bnr-etq--lima">Elegí cómo subirte</p>
+      <p class="rec-terminal-txt">Tu aporte sostiene la producción de Sube Canal y te suma a la Comunidad de Pasajerxs, con acceso a todos los beneficios de la red.</p>
+      <ul class="rec-aportes">{aportes}</ul>
+      <a href="comunidad.html#asociate" class="bnr-btn">Quiero ser pasajerx</a>
+      {flecha}""".format(aportes=aportes, flecha=FLECHA)
+    return """<section class="bnr bnr-cuadro bnr-recorrido-p" aria-label="Tu recorrido como pasajerx">
+  {escenas}
+</section>""".format(escenas=_escenas([(escena1, ' data-anim="rec"'), (escena2, "")], "Tu recorrido como pasajerx", cada=7))
+
+
+# ---------- Banner 3 · Casa Chicha ----------
+BANNER_COMERCIO_EXCLUSIVO = "casachicha-lp"   # slug de datos/comercios.json
+
+
+def evento_en_lugar(nombre_lugar):
+    """Evento de datos/eventos.json en ese lugar y su ventana: del lunes de su
+    semana hasta que sale del banner 5. Devuelve (evento, desde, hasta) o None."""
+    from datetime import datetime, timedelta, timezone
+    ahora = datetime.now(timezone.utc)
+    for ev in eventos_proximos():
+        if ev.get("lugar", "").strip().lower() != nombre_lugar.strip().lower():
+            continue
+        inicio = datetime.fromisoformat(ev["inicio"])
+        desde = (inicio - timedelta(days=inicio.weekday())).replace(hour=0, minute=0, second=0)
+        hasta = inicio + timedelta(hours=EVENTO_VISIBLE_DESPUES_HORAS)
+        if hasta > ahora:
+            return ev, desde, hasta
+    return None
+
+
+def banner_casa_chicha_html():
+    """Banner 3: boleto exclusivo de un comercio, con un talón por beneficio.
+    La semana de un evento en ese lugar suma una segunda escena con el evento."""
+    e = html.escape
+    c = next((x for x in (comercios_adheridos() or []) if x["slug"] == BANNER_COMERCIO_EXCLUSIVO), None)
+    if not c:
+        avisar("Banner Casa Chicha: no está {} en datos/comercios.json".format(BANNER_COMERCIO_EXCLUSIVO))
+        return ""
+    talones = "".join(
+        '<div class="chi-talon" style="--i:{i}"><small>Beneficio</small>{grande}<span>{cond}</span><i class="chi-agujero" aria-hidden="true"></i></div>'.format(
+            i=k, grande="<strong>{}</strong>".format(e(g)) if g else "", cond=e(cond))
+        for k, (g, cond) in enumerate(_boleto_beneficio([b]) for b in c.get("beneficios") or []))
+    ig = c.get("instagram")
+    # Identidad de Casa Chicha (manual de uso): magenta, turquesa, amarillo; logo
+    # blanco con el pañuelo, arcos amarillos, cruz con línea, caja turquesa con sombra blanca.
+    a = "assets/banners/chicha/"
+    escena1 = """<img class="chi-arcos" src="{a}arcos-amarillos.webp?v={v_arcos}" alt="" width="420" height="391">
+      <img class="chi-logo" src="{a}logo-blanco.webp?v={v_logo}" alt="{nombre}" width="360" height="279">
+      <span class="bnr-etq chi-etq">Parada amiga</span>
+      <p class="chi-cruz" aria-hidden="true">×</p>
+      <div class="chi-talones">{talones}</div>""".format(a=a, v_arcos=_version(a + "arcos-amarillos.webp"), v_logo=_version(a + "logo-blanco.webp"),
+                       nombre=e(c["nombre"]), talones=talones)
+    pie = """<div class="chi-pie">
+    <a href="comunidad.html#asociate" class="bnr-btn">Quiero ser pasajerx</a>
+    {ig}
+    {flecha}
+  </div>""".format(flecha=FLECHA,
+                   ig='<a class="chi-ig" href="https://www.instagram.com/{0}/" target="_blank" rel="noopener">@{0}</a>'.format(e(ig)) if ig else "")
+    escenas = [(escena1, ' data-anim="chi"')]
+    hay = evento_en_lugar(c["nombre"])
+    if hay:
+        ev, desde, hasta = hay
+        escenas.append(("""<div class="chi-evento" style="{estilo}">
+        <p class="chi-evento-cuando">{fecha} · {hora}</p>
+        <p class="chi-evento-titulo">{titulo} <em>{destacado}</em></p>
+        <p class="chi-evento-bajada">{bajada}</p>
+        <p class="chi-evento-lugar">{lugar} <span>{direccion}</span></p>
+        <p class="chi-evento-entrada">{entrada}</p>
+        <img class="chi-evento-logo" src="{a}logo-blanco.webp?v={v_logo}" alt="" width="360" height="279">
+      </div>""".format(estilo=e(_estilo_colores(ev.get("colores"))), fecha=e(ev.get("fecha_texto", "")), hora=e(ev.get("hora_texto", "")),
+                       titulo=e(ev.get("titulo", "")), destacado=e(ev.get("titulo_destacado", "")), bajada=e(ev.get("bajada", "")),
+                       lugar=e(ev.get("lugar", "")), direccion=e(ev.get("direccion", "")), entrada=e(ev.get("entrada", "")),
+                       a=a, v_logo=_version(a + "logo-blanco.webp")),
+                        ' data-desde="{}" data-hasta="{}" hidden'.format(desde.isoformat(), hasta.isoformat())))
+    return """<section class="bnr bnr-cuadro bnr-chicha" aria-label="Beneficio exclusivo de {nombre} para pasajerxs">
+  {escenas}
+  {pie}
+</section>""".format(nombre=e(c["nombre"]), escenas=_escenas(escenas, "Casa Chicha", cada=6), pie=pie)
+
+
+# ---------- Banner 6 · Roots (exclusivo, adaptado del zócalo de su PNT) ----------
+def banner_roots_html():
+    import json
+    e = html.escape
+    ruta = os.path.join(ROOT, "datos", "roots.json")
+    if not os.path.exists(ruta):
+        return ""
+    with open(ruta, encoding="utf-8") as fh:
+        r = json.load(fh)
+    c = next((x for x in (comercios_adheridos() or []) if x["slug"] == r.get("slug")), None)
+    if not c:
+        avisar("Banner Roots: no está {} en datos/comercios.json".format(r.get("slug")))
+        return ""
+    col = r.get("colores") or {}
+    estilo = ";".join("--roots-{}:{}".format(k, v) for k, v in col.items() if re.match(r"^#[0-9a-fA-F]{3,8}$", str(v)))
+    grande, cond = _boleto_beneficio(c.get("beneficios") or [])
+    logo = '<img class="roots-logo" src="{}?v={}" alt="Roots Cooperativa" width="520" height="470">'.format(e(r["logo"]), _version(r["logo"]))
+    escena1 = """{logo}
+      <div class="roots-ben"><small>Beneficio</small>{grande}<span>{cond}</span></div>""".format(
+        logo=logo, grande="<strong>{}</strong>".format(e(grande)) if grande else "", cond=e(cond))
+    escena2 = '<ul class="roots-fotos">{}</ul>'.format("".join(
+        '<li class="roots-foto--{}" style="--i:{}"><img src="{}?v={}" alt="{}" loading="lazy" decoding="async"></li>'.format(
+            e(os.path.splitext(os.path.basename(src))[0]), k, e(src), _version(src), e(alt))
+        for k, (src, alt) in enumerate(r.get("fotos") or [])))
+    escena3 = """<p class="roots-h">{titulo}</p>
+      <dl class="roots-horarios">{horarios}</dl>
+      <p class="roots-ig"><a href="https://www.instagram.com/{ig}/" target="_blank" rel="noopener">@{ig}</a></p>
+      <p class="roots-wsp">WSP: {wsp}</p>
+      <p class="roots-envios">{envios}</p>""".format(
+        titulo=e(r.get("horario_titulo", "")), ig=e(r.get("instagram", "")), wsp=e(r.get("whatsapp", "")), envios=e(r.get("envios", "")),
+        horarios="".join("<div><dt>{}</dt><dd>{}</dd></div>".format(e(d), e(h)) for d, h in r.get("horarios") or []))
+    return """<section class="bnr bnr-cuadro bnr-roots" style="{estilo}" aria-label="Beneficio de Roots Cooperativa para pasajerxs">
+  <span class="bnr-etq roots-etq">Parada amiga</span>
+  {escenas}
+  <div class="roots-pie">
+    <a href="comunidad.html#asociate" class="bnr-btn">Quiero ser pasajerx</a>
+    {flecha}
+  </div>
+</section>""".format(estilo=e(estilo), flecha=FLECHA,
+                     escenas=_escenas([(escena1, ""), (escena2, ' data-anim="roots"'), (escena3, "")], "Roots Cooperativa", cada=5))
+
+
+# ============================================================
+# VERSIÓN HORIZONTAL FINA: la franja de la Home de subecanal.com.ar
+# (1112 × 110 px en compu, 339 × 90 en celular). Misma lógica y datos que
+# los cuadrados; medidas en cqh (alto de la franja). En celular el botón
+# queda reducido a la flecha.
+# ============================================================
+def _cta_fino(texto="Quiero ser pasajerx", href="comunidad.html#asociate"):
+    return ('<a href="{h}" class="bnr-btn fino-btn">{t}</a>'
+            '<a href="{h}" class="fino-btn-flecha" aria-label="{t}">{f}</a>').format(h=href, t=html.escape(texto), f=FLECHA)
+
+
+def banner_todos_a_bordo_fino_html():
+    e = html.escape
+    comercios = comercios_adheridos()
+    if not comercios:
+        return ""
+
+    def bolito(c, oculto=False):
+        g, cond = _boleto_beneficio(c.get("beneficios") or [])
+        return ('<li class="bolito"{o}><span class="bolito-disco">{logo}</span>'
+                '<span class="bolito-ben">{g}<small>{c}</small></span></li>').format(
+            o=' aria-hidden="true"' if oculto else "", logo=_logo_comercio(c, alt=not oculto, ancho=64),
+            g="<strong>{}</strong>".format(e(g)) if g else "", c=e(cond))
+    return """<section class="bnr bnr-fino bnr-bordo" aria-label="Comercios adheridos a la Comunidad de Pasajerxs">
+  <p class="fino-titulo"><span class="bnr-etq">Línea 404</span>Subite a la <em>comunidad</em></p>
+  <div class="bnr-bordo-tira">
+    <ul class="bnr-bordo-col" style="--n:{n}" tabindex="0" aria-label="{n} comercios adheridos">{a}{b}</ul>
+  </div>
+  {cta}
+</section>""".format(n=len(comercios), cta=_cta_fino(),
+                     a="".join(bolito(c) for c in comercios), b="".join(bolito(c, True) for c in comercios))
+
+
+def banner_recorrido_fino_html():
+    e = html.escape
+    paradas = "".join('<li class="rec-parada" style="--i:{}"><strong>{}</strong></li>'.format(k, e(t))
+                      for k, (t, _) in enumerate(RECORRIDO_PARADAS))
+    aportes = "".join(
+        '<li{cls}><span>{t}</span><b>{p}</b><small>{s}</small></li>'.format(
+            cls=' class="es-recomendado"' if rec else "", t=e(t), p=e(p), s=e(s))
+        for t, p, s, rec in RECORRIDO_APORTES)
+    escena1 = """<p class="fino-titulo">Tu recorrido como <em>pasajerx</em></p>
+      <ol class="rec-linea" style="--paradas:{n}">{p}</ol>""".format(n=len(RECORRIDO_PARADAS), p=paradas)
+    escena2 = """<p class="fino-titulo"><span class="bnr-etq bnr-etq--lima">Asociate</span>Elegí cómo subirte</p>
+      <ul class="rec-aportes">{}</ul>""".format(aportes)
+    return """<section class="bnr bnr-fino bnr-recorrido-p" aria-label="Tu recorrido como pasajerx">
+  {escenas}
+  {cta}
+</section>""".format(escenas=_escenas([(escena1, ' data-anim="rec"'), (escena2, "")], "Tu recorrido como pasajerx", cada=7), cta=_cta_fino())
+
+
+def banner_casa_chicha_fino_html():
+    e = html.escape
+    c = next((x for x in (comercios_adheridos() or []) if x["slug"] == BANNER_COMERCIO_EXCLUSIVO), None)
+    if not c:
+        return ""
+    a = "assets/banners/chicha/"
+    talones = "".join(
+        '<div class="chi-talon" style="--i:{i}">{g}<span>{cond}</span><i class="chi-agujero" aria-hidden="true"></i></div>'.format(
+            i=k, g="<strong>{}</strong>".format(e(g)) if g else "", cond=e(cond))
+        for k, (g, cond) in enumerate(_boleto_beneficio([b]) for b in c.get("beneficios") or []))
+    escena1 = """<img class="chi-logo" src="{a}logo-blanco.webp?v={v}" alt="{n}" width="360" height="279">
+      <span class="bnr-etq chi-etq">Parada amiga</span>
+      <div class="chi-talones">{t}</div>""".format(a=a, v=_version(a + "logo-blanco.webp"), n=e(c["nombre"]), t=talones)
+    escenas = [(escena1, ' data-anim="chi"')]
+    hay = evento_en_lugar(c["nombre"])
+    if hay:
+        ev, desde, hasta = hay
+        escenas.append(("""<div class="chi-evento" style="{estilo}">
+        <p class="chi-evento-cuando">{fecha} · {hora}</p>
+        <p class="chi-evento-titulo">{titulo} <em>{destacado}</em></p>
+        <p class="chi-evento-entrada">{entrada}</p>
+      </div>""".format(estilo=e(_estilo_colores(ev.get("colores"))), fecha=e(ev.get("fecha_texto", "")), hora=e(ev.get("hora_texto", "")),
+                       titulo=e(ev.get("titulo", "")), destacado=e(ev.get("titulo_destacado", "")), entrada=e(ev.get("entrada", ""))),
+                        ' data-desde="{}" data-hasta="{}" hidden'.format(desde.isoformat(), hasta.isoformat())))
+    return """<section class="bnr bnr-fino bnr-chicha" aria-label="Beneficio exclusivo de {n} para pasajerxs">
+  <img class="chi-arcos" src="{a}arcos-amarillos.webp?v={v}" alt="" width="420" height="391">
+  {escenas}
+  <div class="chi-pie">{cta}</div>
+</section>""".format(n=e(c["nombre"]), a=a, v=_version(a + "arcos-amarillos.webp"),
+                     escenas=_escenas(escenas, "Casa Chicha", cada=6), cta=_cta_fino())
+
+
+def banner_proxima_parada_fino_html():
+    html_cuadro = banner_proxima_parada_html()
+    return html_cuadro.replace("bnr bnr-cuadro bnr-parada", "bnr bnr-fino bnr-parada", 1)
+
+
+def banner_eventos_fino_html():
+    eventos = eventos_proximos()
+    if not eventos:
+        return ""
+    return """<section class="bnr bnr-fino bnr-eventos" aria-label="Próximos eventos">
+  <p class="bnr-eventos-h">Sacá tu<br>pasaje {flecha}</p>
+  {escenas}
+</section>""".format(flecha=FLECHA, escenas=_escenas([(boleto_evento_html(ev), "") for ev in eventos], "Próximos eventos", cada=7))
+
+
+def banner_rotador_fino_html():
+    """Franja de la Home (espacio «Sponsors oficiales»): turna tres banners finos."""
+    finos = [h for h in (banner_todos_a_bordo_fino_html(), banner_proxima_parada_fino_html(), banner_recorrido_fino_html()) if h]
+    if not finos:
+        return ""
+    return """<section class="bnr bnr-rotador" aria-label="Banners de SUBE">
+  {}
+</section>""".format(_escenas([(h, "") for h in finos], "Banners de SUBE", cada=10))
+
+
+def banner_relevo_html(primero, respaldo):
+    """Un espacio que nunca queda vacío: si el primer banner se oculta solo
+    (por ejemplo, «Sacá tu pasaje» sin eventos), aparece el de respaldo."""
+    hijos = [h for h in (primero, respaldo) if h]
+    return '<div class="bnr-relevo">{}</div>'.format("\n".join(hijos)) if hijos else ""
+
+
+def banner_roots_fino_html():
+    cuadro = banner_roots_html()
+    return cuadro.replace("bnr bnr-cuadro bnr-roots", "bnr bnr-fino bnr-roots", 1) if cuadro else ""
+
+
+# Letra monoespaciada de las etiquetas de boleto (solo en las páginas con banners)
+FUENTE_MONO = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Barlow+Semi+Condensed:wght@500;900&display=swap">'
+
+
 if __name__ == "__main__":
     NEWS = load_news()
     write(
@@ -1600,10 +2077,17 @@ if __name__ == "__main__":
                 franja_programas=franja_programas_html(),
                 noticias_destacadas=NOTICIAS_DESTACADAS.replace("{featured_news}", home_featured_news_html(NEWS))
                 if visible("noticias") and NEWS else "",
+                banner_franja=banner_rotador_fino_html(),
+                banner_cuadros="\n".join(h for h in (
+                    banner_roots_html(),
+                    banner_relevo_html(banner_eventos_html(), banner_proxima_parada_html()),
+                    banner_casa_chicha_html(),
+                ) if h),
             ),
             depth=0,
             active=None,
-            extra_scripts=["planillas.js", "schedule.js", "next-stop.js"],
+            extra_scripts=["planillas.js", "schedule.js", "next-stop.js", "banners.js"],
+            extra_head=FUENTE_MONO,
         ),
     )
     write(
