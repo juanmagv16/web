@@ -12,9 +12,15 @@
  * Qué entiende de la planilla:
  *  - Hoja «PASAJEROS»: N° de pasajerx · Nombre y Apellido · Vencimiento
  *  - Hoja «PASAJEROS_MAIL»: N° de pasajerx · Nombre y Apellido · Email
- *    Se unen por el N° de pasajerx (si falta, por nombre y apellido).
- *  - O una sola hoja con columnas Nombre, Apellido, Mail, Vigente hasta
- *    (como la plantilla de la administración).
+ *    (y, opcional, «Mail Mi pase»). Se unen por el N° de pasajerx (si
+ *    falta, por nombre y apellido).
+ *  - «Mail Mi pase»: si una persona paga en Mercado Pago con un mail y
+ *    quiere usar otro para Mi pase, el otro va en esa columna. Si está
+ *    completa, se usa esa; si está vacía, el «Email» de siempre.
+ *  - O una sola hoja con columnas Nombre, Apellido, Mail, Estado, Vigente
+ *    hasta (como la plantilla de la administración), también con «Mail Mi
+ *    pase» opcional. Si hay columna Estado, «Inactivo» da de baja aunque
+ *    el vencimiento no haya pasado.
  * Está al día quien tiene «Vencimiento» de hoy en adelante.
  * Quien no figura en la planilla pasa a vencido en Mi pase.
  */
@@ -85,11 +91,11 @@ function leerPlanilla(libro) {
     var cNum = col(d, ['n de pasajerx', 'n pasajerx', 'numero', 'nro']), cNom = col(d, ['nombre y apellido', 'nombre']),
         cVen = col(d, ['vencimiento', 'vigente hasta']);
     var mNum = col(m, ['n de pasajerx', 'n pasajerx', 'numero', 'nro']), mNom = col(m, ['nombre y apellido', 'nombre']),
-        mMail = col(m, ['email', 'mail', 'correo']);
+        mMail = col(m, ['email', 'mail', 'correo']), mPase = col(m, ['mail mi pase', 'email mi pase', 'correo mi pase']);
     if (cNom < 0 || cVen < 0 || mMail < 0) throw new Error('No encuentro las columnas «Nombre y Apellido», «Vencimiento» o «Email».');
     var porNum = {}, porNom = {};
     m.filas.forEach(function (f) {
-      var mail = String(f[mMail] || '').trim().toLowerCase();
+      var mail = elegirMail_(mPase >= 0 ? f[mPase] : '', f[mMail]);
       if (!mail) return;
       if (mNum >= 0 && f[mNum] !== '') porNum[String(f[mNum]).trim()] = mail;
       if (mNom >= 0) porNom[clave_(f[mNom])] = mail;
@@ -102,12 +108,14 @@ function leerPlanilla(libro) {
     });
   } else {
     var hoja = datos || libro.getSheets()[0], t = tabla(hoja);
-    var cN = col(t, ['nombre']), cA = col(t, ['apellido']), cM = col(t, ['mail', 'email', 'correo']), cV = col(t, ['vigente hasta', 'vencimiento']);
+    var cN = col(t, ['nombre']), cA = col(t, ['apellido']), cM = col(t, ['mail', 'email', 'correo']), cV = col(t, ['vigente hasta', 'vencimiento']),
+        cP = col(t, ['mail mi pase', 'email mi pase', 'correo mi pase']), cE = col(t, ['estado']);
     if (cN < 0 || cM < 0 || cV < 0) throw new Error('No encuentro las columnas «Nombre», «Mail» o «Vigente hasta».');
     t.filas.forEach(function (f, i) {
       var nombre = (String(f[cN] || '') + ' ' + (cA >= 0 ? String(f[cA] || '') : '')).trim();
       if (!nombre) return;
-      personas.push({ fila: i + 2, nombreCompleto: nombre, mail: String(f[cM] || '').trim().toLowerCase(), vence: f[cV] });
+      personas.push({ fila: i + 2, nombreCompleto: nombre, mail: elegirMail_(cP >= 0 ? f[cP] : '', f[cM]), vence: f[cV],
+        baja: cE >= 0 && normal_(f[cE]) === 'inactivo' });
     });
   }
 
@@ -119,7 +127,7 @@ function leerPlanilla(libro) {
     if (vistos[p.mail]) { problemas.push('Fila ' + p.fila + ': mail repetido (fila ' + vistos[p.mail] + ')'); return; }
     vistos[p.mail] = p.fila;
     var partes = p.nombreCompleto.split(/\s+/);
-    var estado = vence >= hoy ? 'activo' : 'inactivo';
+    var estado = vence >= hoy && !p.baja ? 'activo' : 'inactivo';
     if (estado === 'activo') alDia++;
     filas.push({ nombre: partes[0], apellido: partes.slice(1).join(' '), mail: p.mail, estado: estado, vigente_hasta: vence });
   });
@@ -142,6 +150,10 @@ function normal_(s) {
     .replace(/[°º#.]/g, '').replace(/\s+/g, ' ').trim();
 }
 function clave_(s) { return normal_(s); }
+function elegirMail_(otro, base) {
+  otro = String(otro || '').trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(otro) ? otro : String(base || '').trim().toLowerCase();
+}
 function fechaISO(v) {
   if (v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, ZONA, 'yyyy-MM-dd');
   var s = String(v || '').trim(), m;

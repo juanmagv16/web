@@ -104,6 +104,8 @@ La planilla de suscriptores que mantiene finanzas (Google Sheets) actualiza Mi p
 **Cómo funciona**
 - Lee las hojas **PASAJEROS** (N° de pasajerx, Nombre y Apellido, Vencimiento) y **PASAJEROS_MAIL** (N° de pasajerx, Nombre y Apellido, Email) y las une por el número.
 - Está al día quien tiene **Vencimiento** de hoy en adelante. Quien no figura en la planilla pasa a vencido.
+- **Otro mail para Mi pase:** si una persona paga en Mercado Pago con un mail y quiere usar otro, finanzas agrega en la hoja PASAJEROS_MAIL una columna **«Mail Mi pase»** y completa ahí el mail nuevo, solo en esa fila. Si está completa se usa esa; si está vacía, el «Email» de siempre. El mail de Mercado Pago queda intacto. La carga a mano del Excel también entiende esa columna.
+- También sirve la plantilla de una sola hoja (Nombre, Apellido, Mail, Estado, Vigente hasta): «Inactivo» en Estado da de baja aunque el vencimiento no haya pasado.
 - Las filas sin mail o sin vencimiento no se cargan y quedan anotadas en el registro del script.
 - **Freno:** si la planilla llega con menos de la mitad de los socios activos (por ejemplo, alguien borró filas), no cambia nada y lo avisa.
 - La administración de Mi pase, pestaña «Comunidad», muestra la fecha de la última actualización o el aviso del freno.
