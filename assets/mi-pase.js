@@ -256,7 +256,7 @@
       API.pedirEnlace(rol, e.target.mail.value).then(function (r) { enlaceEnviado(rol, r); }, function (err) {
         ocupado(btn, false);
         var extra = rol === 'socio' && /No encontramos/.test(err.message)
-          ? '<p class="pase-help">¿Pagás en Mercado Pago con otro mail? Probá entrar con ese. Si querés usar este mail para Mi pase, escribinos a <strong>laplatasube@gmail.com</strong> contándonos con qué mail pagás y cuál querés usar: en menos de un día te avisamos y activás tu cuenta con «Primera vez».</p>'
+          ? '<p class="pase-help">¿Pagás en Mercado Pago con otro mail? Probá entrar con ese. Si querés usar este mail para Mi pase, escribinos a <strong>laplatasube@gmail.com</strong> contándonos con qué mail pagás y cuál querés usar: te avisamos cuando esté cargado y ahí activás tu cuenta con «Activar mi cuenta».</p>'
           : '';
         $('#f-error').innerHTML = errorHtml(err.message) + extra;
       });
