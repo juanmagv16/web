@@ -87,3 +87,38 @@ Quién entra: las personas **activas** de la tabla `redaccion` y las del `equipo
 - *«No hay conexión o el panel todavía no está activado»*: falta el paso 3, o el nombre de la función no es `redaccion`.
 - *«GitHub rechazó la llave»*: la llave venció o no tiene permiso **Contents: Read and write** sobre el repositorio. Generá otra y reemplazá `GITHUB_TOKEN`.
 - Los mensajes técnicos quedan en Edge Functions → `redaccion` → **Logs**.
+
+## Resumen para cada comercio (opcional)
+
+Para que cada comercio vea en Mi pase cuántas verificaciones hizo (este mes y en total):
+
+1. En Supabase, entrá a **SQL Editor**.
+2. Pegá todo el contenido de `04-comercio-resumen.sql` y tocá **Run**.
+
+Solo muestra números, nunca nombres. Mientras no se corra, la web funciona igual y el resumen no aparece.
+
+## Socios automáticos desde la planilla
+
+La planilla de suscriptores que mantiene finanzas (Google Sheets) actualiza Mi pase sola, **cada hora**. La planilla sigue privada: el script vive adentro de ella y solo la lee, nunca la modifica.
+
+**Cómo funciona**
+- Lee las hojas **PASAJEROS** (N° de pasajerx, Nombre y Apellido, Vencimiento) y **PASAJEROS_MAIL** (N° de pasajerx, Nombre y Apellido, Email) y las une por el número.
+- Está al día quien tiene **Vencimiento** de hoy en adelante. Quien no figura en la planilla pasa a vencido.
+- **Otro mail para Mi pase:** si una persona paga en Mercado Pago con un mail y quiere usar otro, finanzas agrega en la hoja PASAJEROS_MAIL una columna **«Mail Mi pase»** y completa ahí el mail nuevo, solo en esa fila. Si está completa se usa esa; si está vacía, el «Email» de siempre. El mail de Mercado Pago queda intacto. La carga a mano del Excel también entiende esa columna.
+- También sirve la plantilla de una sola hoja (Nombre, Apellido, Mail, Estado, Vigente hasta): «Inactivo» en Estado da de baja aunque el vencimiento no haya pasado.
+- Las filas sin mail o sin vencimiento no se cargan y quedan anotadas en el registro del script.
+- **Freno:** si la planilla llega con menos de la mitad de los socios activos (por ejemplo, alguien borró filas), no cambia nada y lo avisa.
+- La administración de Mi pase, pestaña «Comunidad», muestra la fecha de la última actualización o el aviso del freno.
+- La carga a mano del Excel sigue funcionando igual.
+
+**Instalación (una sola vez, unos 10 minutos)**
+1. **Supabase → SQL Editor:** pegá todo `05-sincronizar-planilla.sql` y tocá **Run**.
+2. **En la planilla de suscriptores:** menú **Extensiones → Apps Script**. Borrá lo que haya en el editor, pegá todo `sincronizar-planilla.gs` y guardá (ícono del disquete).
+3. Arriba, en la lista de funciones, elegí **configurar** y tocá **Ejecutar**. Google te pide permiso para que el script lea la planilla y se conecte a internet: aceptá con la cuenta dueña de la planilla.
+4. Abajo, en el **Registro de ejecución**, aparece una línea que empieza con `select public.guardar_clave_planilla(`. Copiala entera, pegala en **Supabase → SQL Editor** y tocá **Run**. Es la clave secreta que une la planilla con Mi pase: no la mandes por chat ni la guardes en otro lado.
+5. Volvé a Apps Script, elegí **sincronizar** y tocá **Ejecutar**. En el registro tiene que decir cuántas personas leyó y el resumen de Mi pase.
+
+Desde ahí corre sola cada hora. Si una vez falla, Google le manda un mail a la cuenta dueña de la planilla.
+
+**Si cambian las columnas o los nombres de las hojas**, avisá: el script busca esos títulos exactos (sin importar mayúsculas ni tildes).
+**Para cambiar la clave:** en Apps Script → Configuración del proyecto → Propiedades del script, borrá `CLAVE` y repetí los pasos 3 y 4.

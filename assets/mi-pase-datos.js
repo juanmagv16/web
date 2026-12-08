@@ -292,6 +292,7 @@
 
     // ---- Administración ----
     admin: {
+      ultimaSincronizacion: function () { return esperar(null); },
       socios: function () { return esperar(copia(leer().socios.map(function (s) {
         return { id: s.id, nombre: s.nombre, apellido: s.apellido, mail: s.mail, estado: s.estado,
           vigente_hasta: s.vigente_hasta, al_dia: estaAlDia(s), cuenta_activada: !!s.clave };

@@ -256,7 +256,7 @@
       API.pedirEnlace(rol, e.target.mail.value).then(function (r) { enlaceEnviado(rol, r); }, function (err) {
         ocupado(btn, false);
         var extra = rol === 'socio' && /No encontramos/.test(err.message)
-          ? '<p class="pase-help">Si te suscribiste con otro mail, probá con ese. Si cambiaste de mail en Mercado Pago, avisanos desde <a href="comunidad.html#asociate">esta sección</a> o escribinos a <a href="mailto:laplatasube@gmail.com">laplatasube@gmail.com</a>.</p>'
+          ? '<p class="pase-help">¿Pagás en Mercado Pago con otro mail? Probá entrar con ese. Si querés usar este mail para Mi pase, escribinos a <strong>laplatasube@gmail.com</strong> contándonos con qué mail pagás y cuál querés usar: te avisamos cuando esté cargado y ahí activás tu cuenta con «Activar mi cuenta».</p>'
           : '';
         $('#f-error').innerHTML = errorHtml(err.message) + extra;
       });
@@ -541,6 +541,7 @@
         '<div class="pase-stats">' +
         stat(lista.length, 'personas en la lista') + stat(activos, 'al día') + stat(activadas, 'activaron su cuenta') +
         '</div>' +
+        '<p class="pase-note" id="sincro" hidden></p>' +
         '<input type="search" class="pase-filter" id="filtro" placeholder="Filtrar por nombre o mail">' +
         '<div class="pase-table-wrap"><table class="pase-table"><thead><tr><th>Nombre</th><th>Mail</th><th>Estado</th><th>Vigente hasta</th><th>Cuenta</th></tr></thead><tbody id="tbody"></tbody></table></div>';
       function pintar(f) {
@@ -555,6 +556,16 @@
       }
       pintar('');
       on('#filtro', 'input', function (e) { pintar(e.target.value); });
+      if (API.admin.ultimaSincronizacion) API.admin.ultimaSincronizacion().then(function (u) {
+        var p = $('#sincro');
+        if (!p || !u) return;
+        var de = u.origen === 'planilla' ? 'la planilla de suscriptores' : 'un Excel cargado a mano';
+        p.innerHTML = u.ok
+          ? 'Última actualización: ' + esc(fechaHora(u.fecha)) + ', desde ' + de + '.'
+          : '<strong>La última sincronización con la planilla se frenó</strong> (' + esc(fechaHora(u.fecha)) + '): ' +
+            esc((u.resumen && u.resumen.motivo) || 'revisá la planilla.') + ' Mi pase sigue con la lista anterior.';
+        p.hidden = false;
+      });
     });
   }
   function stat(n, txt) { return '<div class="pase-stat"><strong>' + n + '</strong><span>' + txt + '</span></div>'; }
@@ -659,7 +670,7 @@
 
     var mapa = {}, dudosos = {};
     mails.t.filas.slice(mails.h.i + 1).forEach(function (f) {
-      var k = clave(f, mails, colM), m = txt(f[mails.h.map.mail]).toLowerCase();
+      var k = clave(f, mails, colM), m = mailDe(f, mails.h.map).toLowerCase();
       if (!k || !m) return;
       if (mapa[k] && mapa[k] !== m) dudosos[k] = true;
       mapa[k] = m;
@@ -671,7 +682,7 @@
       if (map.nombre >= 0) { nombre = txt(f[map.nombre]); apellido = map.apellido >= 0 ? txt(f[map.apellido]) : ''; }
       if (map.completo >= 0 && !nombre) { var pn = partirNombre(f[map.completo], socios.h.titulos[map.completo]); nombre = pn.nombre; apellido = pn.apellido; }
       var k = clave(f, socios, colS);
-      var mail = map.mail >= 0 && txt(f[map.mail]) ? txt(f[map.mail]) : (dudosos[k] ? '' : (mapa[k] || ''));
+      var mail = map.mail >= 0 && mailDe(f, map) ? mailDe(f, map) : (dudosos[k] ? '' : (mapa[k] || ''));
       var motivo = null;
       if (!mail && (nombre || apellido)) {
         sinMail++;
@@ -703,18 +714,25 @@
       }
       var estado = map.estado >= 0 ? API.normalizar(f[map.estado]) : 'activo';
       var activo = !estado || /^(activo|activa|si|ok|al dia|pago|pagado|1|true|vigente)/.test(estado);
-      return { fila: iHead + j + 2, nombre: nombre, apellido: apellido, mail: txt(f[map.mail]),
+      return { fila: iHead + j + 2, nombre: nombre, apellido: apellido, mail: mailDe(f, map),
         estado: activo ? 'activo' : 'inactivo', vigente_hasta: map.vigencia >= 0 ? fechaISO(f[map.vigencia]) : null };
     });
     return { filas: datos };
   }
   function txt(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  // «Mail Mi pase»: si la persona usa otro mail que el de Mercado Pago, va en esa
+  // columna y tiene prioridad. Vacía: el mail de siempre.
+  function mailDe(f, map) {
+    var otro = map.mailPase >= 0 ? txt(f[map.mailPase]) : '';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(otro) ? otro : (map.mail >= 0 ? txt(f[map.mail]) : '');
+  }
   function mapear(fila) {
-    var m = { nombre: -1, apellido: -1, completo: -1, mail: -1, estado: -1, vigencia: -1 };
+    var m = { nombre: -1, apellido: -1, completo: -1, mail: -1, mailPase: -1, estado: -1, vigencia: -1 };
     (fila || []).forEach(function (c, i) {
       var h = API.normalizar(c);
       if (!h) return;
-      if (/mail|correo/.test(h) && m.mail < 0) m.mail = i;
+      if (/(mail|correo).*(mi pase|pase)/.test(h) && m.mailPase < 0) m.mailPase = i;
+      else if (/mail|correo/.test(h) && m.mail < 0) m.mail = i;
       else if (/nombre.*apellido|apellido.*nombre|nombre completo|socio|pasajer/.test(h) && m.completo < 0) m.completo = i;
       else if (/apellido/.test(h) && m.apellido < 0) m.apellido = i;
       else if (/nombre/.test(h) && m.nombre < 0) m.nombre = i;
