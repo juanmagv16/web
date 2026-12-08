@@ -89,7 +89,6 @@ Antes de dar por terminado un cambio:
 - **Lista completa y actualizada en `docs/HISTORIAL.md`, sección 6.** Al terminar un trabajo, actualizala ahí.
 - Logos de programas en Drive compartidos como privados: hay que pasarlos a «Cualquier persona con el vínculo: Lector».
 - Supabase: activar Redacción (SQL `03`, función `redaccion`, Secrets) y agregar el dominio oficial en Authentication → URL Configuration. Ver `supabase/LEEME.md`.
-- Supabase: instalar la sincronización de socios desde la planilla (`supabase/LEEME.md`, «Socios automáticos desde la planilla»).
 - Supabase: correr `supabase/04-comercio-resumen.sql` para que cada comercio vea sus verificaciones.
 - Textos por definir y mejoras que quedaron afuera: ver `docs/CAMBIOS-10-11.md`.
 - GitHub avisa que algunas acciones del workflow usan Node 20 (obsoleto): actualizarlas.
