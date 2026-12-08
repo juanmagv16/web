@@ -541,6 +541,7 @@
         '<div class="pase-stats">' +
         stat(lista.length, 'personas en la lista') + stat(activos, 'al día') + stat(activadas, 'activaron su cuenta') +
         '</div>' +
+        '<p class="pase-note" id="sincro" hidden></p>' +
         '<input type="search" class="pase-filter" id="filtro" placeholder="Filtrar por nombre o mail">' +
         '<div class="pase-table-wrap"><table class="pase-table"><thead><tr><th>Nombre</th><th>Mail</th><th>Estado</th><th>Vigente hasta</th><th>Cuenta</th></tr></thead><tbody id="tbody"></tbody></table></div>';
       function pintar(f) {
@@ -555,6 +556,16 @@
       }
       pintar('');
       on('#filtro', 'input', function (e) { pintar(e.target.value); });
+      if (API.admin.ultimaSincronizacion) API.admin.ultimaSincronizacion().then(function (u) {
+        var p = $('#sincro');
+        if (!p || !u) return;
+        var de = u.origen === 'planilla' ? 'la planilla de suscriptores' : 'un Excel cargado a mano';
+        p.innerHTML = u.ok
+          ? 'Última actualización: ' + esc(fechaHora(u.fecha)) + ', desde ' + de + '.'
+          : '<strong>La última sincronización con la planilla se frenó</strong> (' + esc(fechaHora(u.fecha)) + '): ' +
+            esc((u.resumen && u.resumen.motivo) || 'revisá la planilla.') + ' Mi pase sigue con la lista anterior.';
+        p.hidden = false;
+      });
     });
   }
   function stat(n, txt) { return '<div class="pase-stat"><strong>' + n + '</strong><span>' + txt + '</span></div>'; }

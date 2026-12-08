@@ -2,7 +2,7 @@
 
 Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el proyecto desde Claude Code sin perder nada. Complementa a `CLAUDE.md` (reglas y mapa del código): **leé los dos antes de empezar**.
 
-Última actualización: 2/12/2026 (noche).
+Última actualización: 8/12/2026.
 
 ---
 
@@ -38,6 +38,7 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 | 2/12 | **Entrega «Mi pase» a la oficial.** La oficial seguía igual que el 30/10 (nunca se subió lo del 3/11). Se armó la entrega: versión definitiva del 3/11 + Mi pase (atajo y resumen del comercio) + los 8 logos de programas (transparentes, en `assets/programas-propios/`, con prioridad sobre Drive) + arreglo de logos. Noticias y Tienda ocultas, Redacción sin botón. Juanma la subió arrastrando archivos sueltos (quedaron 85 en la raíz); se arregló con la **propuesta de cambio #3** desde la rama `arreglo-oficial` de la web de prueba, aprobada desde la cuenta de SUBE. La publicación automática de la oficial ya corre sola. | `docs/CAMBIOS-02-12.md` |
 | 2/12 | **Mi pase con datos reales.** La tabla `socios` de Supabase ya tiene personas cargadas; casi todas con «vigente hasta» de noviembre (hoy figuran vencidas) y nadie activó su cuenta todavía. Se armó la planilla del mes desde el archivo de finanzas (51 personas: 40 activas, 11 vencidas) para cargar en la administración. Documento **«Mapa de datos de SUBE»** (Claude Docs) con el gráfico de dónde sale cada dato. | sección 5 |
 | 2/12 | **Identidad gráfica.** Se revisó la carpeta de identidad del equipo en Drive (201 archivos) y se armó el sistema de diseño **«SUBE · Identidad gráfica»** (artifact de tipo Design System): paleta, Syne + Inter para piezas, Anton + Roboto para la web, 14 logos, boletos de Comunidad, referencias de movimiento y fichas animadas (boleto y tira, zócalo de suscripción, cartel de recorrido, franja de portada, botón). Ideas para 5 banners animados (sección 9). | sección 9 |
+| 8/12 | **Socios automáticos.** La planilla de suscriptores de finanzas (Google Sheets, privada, la editan a mano) actualiza Mi pase cada hora con un script de Apps Script que vive en la planilla y solo la lee (`supabase/sincronizar-planilla.gs`) + `supabase/05-sincronizar-planilla.sql`. Clave secreta generada en la planilla (en Supabase se guarda solo su huella). Freno si llega menos de la mitad de los activos. La administración muestra la última actualización. Probado en una base local y con la estructura real de la planilla; falta instalarlo. | `supabase/LEEME.md` |
 | 17/11 | Pregunta: ¿replicar WordPress? Recomendación: **no migrar a WordPress** (costo de hosting, seguridad, rehacer todo). Conviene **ampliar el panel de Redacción a un panel de administración** (textos, imágenes, secciones del menú, usuarios con roles). Quedó esperando qué quiere poder editar el equipo primero. | sección 7 |
 
 ## 4. Decisiones tomadas (no volver a discutir sin motivo)
@@ -119,6 +120,7 @@ Todo lo trabajado con Claude entre octubre y noviembre de 2026, para retomar el 
 **Para Juanma o Nahuel (fuera del código)**
 - [x] Entrega del 2/12 (Mi pase) subida a la oficial y arreglada con la propuesta de cambio #3.
 - [ ] Confirmar en subecanal.com.ar que se vean Mi pase, el clima y los logos (no se pudo ver desde Claude).
+- [ ] Instalar la sincronización automática de socios (SQL 05 + script en la planilla de suscriptores). Ver `supabase/LEEME.md`.
 - [ ] Supabase para Mi pase en la oficial: Site URL `https://subecanal.com.ar/mi-pase.html`, cargar la planilla de socios de diciembre, dar de alta a los comercios.
 - [ ] Cambiar la contraseña de la cuenta de administración (se escribió en un chat) y pasarla al equipo solo por privado.
 - [ ] Sumar los mails del equipo a la tabla `equipo` de Supabase, para que cada uno entre con su cuenta.

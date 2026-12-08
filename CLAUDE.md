@@ -40,6 +40,7 @@ Sitio estático: `build_site.py` genera todas las páginas `.html` a partir de p
 | Logos de programas entregados por el equipo (tienen prioridad sobre Drive) | `assets/programas-propios/<slug>.webp` |
 | Noticias (notas en Markdown) | `redaccion/*.md` (formato en `redaccion/_plantilla.txt`) |
 | Panel de Redacción | `redaccion/index.html`, `assets/redaccion.*`, función `supabase/funciones/redaccion/` |
+| Socios automáticos desde la planilla de suscriptores (cada hora) | `supabase/05-sincronizar-planilla.sql` + `supabase/sincronizar-planilla.gs` (va dentro de la planilla) |
 | Mi pase (credencial, socios, comercios) | `mi-pase.html`, `credencial.html`, `assets/mi-pase*.js`, `supabase/` |
 | Comunidad: filtro de beneficios por rubro | `assets/beneficios.js` |
 | Página para comercios y cartel con QR | `comercios.html`, `cartel.html` (salen de `build_site.py`), `assets/cartel.js` |
@@ -88,6 +89,7 @@ Antes de dar por terminado un cambio:
 - **Lista completa y actualizada en `docs/HISTORIAL.md`, sección 6.** Al terminar un trabajo, actualizala ahí.
 - Logos de programas en Drive compartidos como privados: hay que pasarlos a «Cualquier persona con el vínculo: Lector».
 - Supabase: activar Redacción (SQL `03`, función `redaccion`, Secrets) y agregar el dominio oficial en Authentication → URL Configuration. Ver `supabase/LEEME.md`.
+- Supabase: instalar la sincronización de socios desde la planilla (`supabase/LEEME.md`, «Socios automáticos desde la planilla»).
 - Supabase: correr `supabase/04-comercio-resumen.sql` para que cada comercio vea sus verificaciones.
 - Textos por definir y mejoras que quedaron afuera: ver `docs/CAMBIOS-10-11.md`.
 - GitHub avisa que algunas acciones del workflow usan Node 20 (obsoleto): actualizarlas.

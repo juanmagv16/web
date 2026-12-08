@@ -172,6 +172,8 @@
     resumenComercio: function () { return rpc('mi_resumen_comercio'); },
 
     admin: {
+      // Última sincronización de socios (planilla o Excel). Sin el SQL 05, null.
+      ultimaSincronizacion: function () { return rpc('ultima_sincronizacion').catch(function () { return null; }); },
       socios: function () {
         var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
         var hoyISO = hoy.toISOString().slice(0, 10);
